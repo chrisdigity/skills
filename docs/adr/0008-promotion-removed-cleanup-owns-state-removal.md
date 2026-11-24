@@ -8,6 +8,8 @@ The replacement keeps the original concern and drops the machinery. Tracker stat
 
 Supersedes ADR 0002 (subsystem specs are mutable design intent with a strict lifecycle), which keeps its original wording as a dated record.
 
+Superseded in part by ADR 0011: cleanup's timing is no longer "once all its tickets resolve" but the maintainer's explicit request, with finished as the maintainer's judgment; the rest of this decision stands.
+
 ## Consequences
 
 - The precedence rule (code and tests show what is, subsystem specs show what should be, the tracker shows what is proposed) loses its middle tier and is dropped entirely.

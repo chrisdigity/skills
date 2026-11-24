@@ -17,7 +17,7 @@ The local markdown tracker under the fallback root at docs/tasks/, identical in 
 _Avoid_: temp tracker, session tracker
 
 **feature spec**:
-The proposal document at docs/tasks/<feature>/spec.md, written by to-spec; it describes one feature's problem, user stories, and implementation decisions, and is removed by cleanup when the feature finishes.
+The proposal document at docs/tasks/<feature>/spec.md, written by to-spec; it describes one feature's problem, user stories, and implementation decisions, and is removed by cleanup when the maintainer closes the feature.
 _Avoid_: wip spec, spec
 
 **ticket**:
@@ -27,8 +27,12 @@ _Avoid_: task, issue
 **wayfinding**:
 The map-and-ticket system wayfinder runs over the tracker: a map file with one child ticket per question, claimed and resolved by status, with the frontier listing open, unblocked, unclaimed tickets.
 
+**feature closed**:
+The maintainer's judgment that a feature is done: reviewed and accepted, with no further changes coming, its tracker state eligible for removal. Asserted by including the feature in a cleanup request; not derivable from ticket status, which only says implementation is complete.
+_Avoid_: done, finished
+
 **cleanup**:
-The skill that removes finished work's state from the tracker: a feature directory removed wholesale once all its tickets resolve, its research included; git history retains what the workspace drops, and the glossary and ADRs written along the way are the durable record.
+The skill that removes closed work's state from the tracker on the maintainer's explicit request, never automatically: a feature directory removed wholesale, its research included; git history retains what the workspace drops, and the glossary and ADRs written along the way are the durable record.
 _Avoid_: promotion, archive
 
 ## Reference docs

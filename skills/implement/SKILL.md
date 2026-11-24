@@ -15,5 +15,3 @@ Run typechecking regularly, single test files regularly, and the full test suite
 Once done, call the Skill tool with "code-review" to review the work.
 
 Commit your work to the current branch.
-
-Then call the Skill tool with "cleanup" to remove the finished feature's tracker state; it verifies every ticket is resolved first, and does nothing when work remains.
