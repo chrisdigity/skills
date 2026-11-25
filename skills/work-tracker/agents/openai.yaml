@@ -1,0 +1,3 @@
+interface:
+  display_name: "Work tracker"
+  short_description: "The work tracker store's definition"
