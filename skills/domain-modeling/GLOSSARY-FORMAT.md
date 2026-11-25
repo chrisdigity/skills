@@ -1,5 +1,7 @@
 # Glossary format
 
+The glossary is `glossary.md` in the work tracker's store; once promoted it is `docs/glossary.md` in the repo, and the promoted copy is authoritative. The domain-modeling skill owns where the file lives and when it is promoted.
+
 ## Structure
 
 ```md
@@ -28,33 +30,3 @@ _Avoid_: Client, buyer, account
 - **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
 - **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
 - **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
-
-## Single vs multi-context repos
-
-**Single context (most repos):** One glossary at `docs/glossary.md`.
-
-**Multiple contexts:** A glossary map at `docs/glossary-map.md` lists the contexts, where they live, and how they relate to each other:
-
-```md
-# Glossary Map
-
-## Contexts
-
-- [Ordering](./src/ordering/docs/glossary.md): receives and tracks customer orders
-- [Billing](./src/billing/docs/glossary.md): generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/docs/glossary.md): manages warehouse picking and shipping
-
-## Relationships
-
-- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
-- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
-- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
-```
-
-Which structure applies is described in the project's `docs/agents/domain.md`:
-
-- If `docs/agents/domain.md` exists, follow it
-- Without it, a `docs/glossary-map.md` means multiple contexts; otherwise, single context
-- If neither the map nor the glossary exists, create `docs/glossary.md` lazily when the first term is resolved
-
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.

@@ -1,8 +1,8 @@
-# ADR Format
+# ADR format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc. In a multi-context repo, the project's `docs/agents/domain.md` says where each context's ADRs live.
+ADRs are markdown files in the store's `adr/` directory (or the promoted `docs/adr/`, which is authoritative once promotion has happened; the domain-modeling skill owns where they live). They use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
-Create the `docs/adr/` directory lazily: only when the first ADR is needed.
+Create the `adr/` directory lazily: only when the first ADR is needed.
 
 ## Template
 
@@ -24,7 +24,7 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## Numbering
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+Scan the authoritative `adr/` directory for the highest existing number and increment by one.
 
 ## When to offer an ADR
 

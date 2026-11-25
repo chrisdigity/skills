@@ -3,17 +3,19 @@ name: domain-modeling
 description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing the glossary, or recording or editing an ADR.
 ---
 
-# Domain Modeling
+# Domain modeling
 
 Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* the glossary for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
-## File structure
+## Where the domain files live
 
-Where the domain files live is described in the project's `docs/agents/domain.md`, written at setup. Read it before creating or editing any of them; it wins over the defaults below.
+Call the Skill tool with "work-tracker" for the store's location, layout, and degradation. The glossary and ADRs are store contents: `glossary.md` and `adr/` in the store, until promotion. Where promotion has already happened, the promoted copies in the repo's committed docs are authoritative and the store's copies yield to them; read and update those instead.
 
-Defaults: a single-context repo keeps one glossary at `docs/glossary.md` and ADRs at `docs/adr/`. The multi-context variant instead keeps a glossary map at `docs/glossary-map.md` pointing at per-context glossaries at `src/<context>/docs/glossary.md`; it applies only where setup chose it.
+Create files lazily: only when there is something to write. The glossary is created when the first term is resolved, and `adr/` when the first ADR is needed. Where the store is unavailable, follow the work-tracker's degradation: everything stays in-session, stated to the user.
 
-Create files lazily: only when you have something to write. If the glossary doesn't exist, create it at the location the config (or the defaults above) gives when the first term is resolved. If no ADR directory exists, create it when the first ADR is needed.
+## Promotion
+
+The store holds the glossary and ADRs while they are working state. Promote them into committed repo docs at your own discretion - no need to gate each edit on the user: judge from the repo whether it wants them (a committed `docs/` tree the maintainer curates is a yes; a foreign repo is a no), and say so when you promote. Promotion copies `glossary.md` to `docs/glossary.md` and `adr/` to `docs/adr/`, and commits them to the repo's branch - the one place domain docs enter the repo's git. From then on the promoted location is authoritative: update it there, never the store's copy.
 
 ## During the session
 
