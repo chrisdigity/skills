@@ -1,5 +1,7 @@
 # One skill configures and migrates the managed artifacts
 
+Status: Superseded by ADR-0014. setup-agent-docs is retired; there is nothing to configure or migrate.
+
 setup-agent-docs and update-agent-docs were a pair: one wrote the managed artifacts through a question flow, the other migrated them through classification against the seeds, and each carried half of a loop the other lacked. The split made reconfiguration and maintenance different commands with different guarantees, and a maintainer had to know which to run. The merged skill is one install/reinstall pass: every run prepares all of the section questions setup asked on a first run and asks them together in one message, with the currently recorded configuration as the recommended answers, and the migration checks (seed drift as diffs, conflicts, unattributable files, newly managed artifacts) are presented in the same pass's plan. Prior output changes the answers' defaults, not the flow: the loop is presence-driven, not mode-driven (docs/research/combining-setup-and-update-agent-docs).
 
 Three refinements were decided with the merge:

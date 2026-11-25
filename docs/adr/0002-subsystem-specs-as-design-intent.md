@@ -1,5 +1,7 @@
 # Subsystem specs are mutable design intent with a strict lifecycle
 
+Status: Superseded by ADR-0008. Promotion and the subsystem-spec layer were removed.
+
 docs/specs/ holds one current-state document per subsystem, describing intended behavior as of the last promotion. Agents read specs as intent, code and tests as current truth, and docs/tasks/ as proposed work that may never land; conflicts between sources are surfaced, never silently resolved. Promotion is part of a feature's definition of done: implement and implement-spec distill completed features into specs, ADRs, and the glossary, and code-review checks that a diff changing spec-described behavior carries its promotion.
 
 ## Consequences
