@@ -4,7 +4,7 @@ description: "Conduct a retrospective on a coding session."
 disable-model-invocation: true
 ---
 
-The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
+The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs. The environment is the skill set itself: the skills' folders, the i-want router that routes by their descriptions and carries the writing standard inline, and the repo's own guardrails. An improvement lands in a skill, in the router, or in a check the repo runs; repo artifacts follow the repo's own standards (see Precedence below).
 
 ## Steps
 
@@ -14,12 +14,13 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 3. Look for candidates for improvement in these categories.
 
-- **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
+- **Routing**: did the agent load the wrong skill, miss the right one, or hand-do a specialist's work? A skill's description is its routing surface: i-want routes by reading descriptions and carries no copy of the map, so a routing fix is a description fix. Sharpen the wording per writing-for-agents' context-pointer rules, or split a skill whose description triggers on two unrelated branches. _Use when_ the session routed wrong or skipped a skill it should have loaded.
+- **Writing standard**: did output violate the standard i-want carries, or does one of its rules never change behavior? Propose the wording fix in i-want's standard itself; per writing-for-agents, a rule too weak to beat the default gets a stronger word, and a sentence that changes nothing is deleted. _Use when_ agent prose drifted from the standard.
 - **Automated checks**: are there automated checks that could catch errors the agent made? Linting, typing, tests, filesystem linters? Read the repo's own check command first (its `package.json`/build-tool `lint`/`check` scripts, its CI workflow), so a check that already exists but sits unwired or silently broken is the finding, not a reinvention. A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default. _Use when_ the agent made a mistake an automated check could have caught, or the repo has no guardrail at all.
-- **Coding standards**: should the **reviewer agent** be given a new rule to enforce? Should an existing rule be removed or clarified? Classify the violation first: a **mechanical** one (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) gets a deterministic check, full stop: a custom rule in the repo's own linter, a new pre-commit hook, or a new CI job, whichever the repo's language and existing guardrail make cheapest. Default to building the check over writing the rule. Reserve `CODING_STANDARDS.md` for genuine **judgement calls** (cross-file consistency, "matches the surrounding style," anything no guardrail could ever substitute for). _Use when_ the reviewer agent failed to catch a mistake.
-- **Global AGENTS.md**: are there any steering instructions that should be moved to coding standards (or automated checks) instead? _Use when_ the AGENTS.md file is particularly large - in the repo OR the user's global scope.
-- **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
-- **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
+- **Coding standards**: a **mechanical** violation (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) gets a deterministic check in the repo's own linter, a pre-commit hook, or a CI job, whichever the repo's language and existing guardrail make cheapest. Default to building the check over writing the rule. A genuine **judgement call** (cross-file consistency, "matches the surrounding style", anything no guardrail could substitute for) is made discoverable at its primary source, a contributing-doc line or a comment where the convention lives: code-review reads standards from primary sources at runtime, so a rule recorded nowhere it would look is a rule it never applies. _Use when_ the reviewer agent failed to catch a mistake.
+- **Skill content**: did a skill's body carry stale guidance, sediment, or no-ops the session obeyed or ignored? Propose the prune per writing-for-agents (single source of truth, relevance, the no-op test), and point duplicated meanings at their one home: the work-tracker skill for store mechanics, i-want for the writing standard. _Use when_ a used skill's instructions no longer match the design or repeat another skill's.
+- **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between skills? Would a **navigation pointer** make it easier: a pointer whose wording names the condition for reaching the material, per writing-for-agents? _Use when_ the session took a long time to find a piece of information.
+- **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLIs, MCPs) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
 - **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
 
 4. Present these candidates to the user, in order of severity.
@@ -34,11 +35,13 @@ The review agent has the least context pressure - it receives a diff, so no expl
 
 This means that the review agent should be responsible for imposing coding standards, not the implementation agent.
 
-### Files
+### Where an improvement lands
 
-You have access to several files in the repo:
+- **A skill** (`skills/<name>/`): routing fixes go in the description, content fixes in the body. Every skill edit follows the `writing-for-agents` skill.
+- **The router** (`skills/i-want/`): writing-standard, precedence, and subagent-dispatch fixes land in its inline sections. The router stays lightweight: a fix that belongs to one specialist skill goes to that skill, not the router.
+- **The repo's guardrails** (`package.json` scripts, CI workflows, pre-commit hooks, the repo's linter config): deterministic checks live here, expressed the way this repo already expresses them.
+- **The glossary and ADRs** in the work-tracker store, or their promoted committed copies: domain-language and decision gaps land there through `domain-modeling`, not in a new standards document.
 
-- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
-- `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
-- Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
-- Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
+### Precedence
+
+Repo standards govern repo artifacts; the skill set's writing standard governs agent output style unconditionally. A retro proposal follows the same split: an improvement to how this repo's code is written goes through the repo's own mechanisms; an improvement to how the agent reads and writes goes into a skill.

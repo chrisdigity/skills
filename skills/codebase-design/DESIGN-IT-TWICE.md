@@ -22,12 +22,12 @@ Spawn 3+ sub-agents in parallel, each with a fresh context window. Each must pro
 
 Prompt each sub-agent with a separate technical brief (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each agent a different design constraint:
 
-- Agent 1: "Minimize the interface: aim for 1–3 entry points max. Maximise leverage per entry point."
+- Agent 1: "Minimize the interface: aim for 1-3 entry points max. Maximise leverage per entry point."
 - Agent 2: "Maximise flexibility: support many use cases and extension."
 - Agent 3: "Optimise for the most common caller: make the default case trivial."
 - Agent 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
 
-Include both [SKILL.md](SKILL.md) vocabulary and GLOSSARY.md vocabulary in the brief so each sub-agent names things consistently with the architecture language and the project's domain language.
+Include both [SKILL.md](SKILL.md) vocabulary and the project's glossary vocabulary in the brief (the work-tracker skill gives the glossary's location) so each sub-agent names things consistently with the architecture language and the domain language. Each brief also carries the writing standard's rules, verbatim, so the sub-agents' output reads in the same voice as direct work; i-want carries the standard.
 
 Each sub-agent outputs:
 

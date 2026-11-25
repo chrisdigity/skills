@@ -21,7 +21,7 @@ Ticket status lines are the store's fact; feature closed is the maintainer's jud
 
 ## Invocation
 
-One mode: standalone, on the maintainer's explicit request (`/cleanup`). Scan `dev/` for feature directories, present the candidates oldest first with each one's spec Status line and ticket statuses as context, and wait for the user to pick before removing anything. Nothing is deleted without confirmation. Out-of-scope specs are not presented for removal. Every other directory is a candidate - status is context, not a filter - because an abandoned feature has tickets that never resolve and still needs a path out of the store.
+One mode: standalone, on the maintainer's explicit request (`/cleanup`). Scan `dev/` for feature directories, present the candidates oldest first with each one's spec Status line and ticket statuses as context, and wait for the user to pick before removing anything. A wayfinder effort directory carries `map.md` instead of `spec.md`; present its map's Destination and ticket statuses the same way. Nothing is deleted without confirmation. Out-of-scope specs are not presented for removal. Every other directory is a candidate - status is context, not a filter - because an abandoned feature has tickets that never resolve and still needs a path out of the store.
 
 Cleanup never runs automatically. The skills that build a feature end at the commit or the PR; the maintainer's explicit request is the only trigger, commonly a final commit before submitting a pull request, or a sweep once the results are accepted.
 

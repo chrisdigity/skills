@@ -34,7 +34,7 @@ Use this template for writing the PR body:
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+Skip all preambles and keep prose brief. Use the user's domain language from the repo's glossary; the work-tracker skill gives its location (the store's `glossary.md`, or the promoted copy in the repo's committed docs).
 
 ### Summary
 
@@ -73,9 +73,9 @@ submitForm
 
 ```text
 src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
+|-- commands/       # parses user actions
+|-- sessions/       # owns session state
+`-- transport/      # sends API requests
 ```
 
 - Show component interaction, control flow, or data flow with Mermaid:
@@ -107,13 +107,13 @@ For a file-layout change:
 
 ```diff
  src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
+ |-- commands/
++|   `-- show-me.ts       # expands the slash command
+ |-- sessions/
+-`-- transport.ts
++`-- transport/
++    |-- client.ts
++    `-- stream.ts
 ```
 
 For a call-tree or call-stack change:
