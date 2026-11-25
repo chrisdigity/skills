@@ -1,6 +1,8 @@
 # chrisdigity/skills
 
-Engineering skills for AI coding agents, adapted from [mattpocock/skills](https://github.com/mattpocock/skills) to suit alternate preferences. The `docs/` directory carries the whole agent workflow (tracker, glossary, ADRs, rejected-request knowledge base), committed alongside the skills.
+Engineering skills for AI coding agents, adapted from [mattpocock/skills](https://github.com/mattpocock/skills). The skills run zero-config: no setup step, no configuration files written into your repo - per-repo work state lives in the work tracker, a hidden store inside `.git` that every linked worktree shares. This repository demonstrates the design it ships: its glossary and ADRs are promoted into the committed `docs/` directory, which is the authoritative location.
+
+Derived from [mattpocock/skills](https://github.com/mattpocock/skills); last reviewed upstream: 2026-11-26.
 
 ## Install
 
@@ -12,14 +14,14 @@ npx skills@latest add chrisdigity/skills
 
 ## Skills
 
-27 skills carried from upstream, names kept so upstream changes stay visible during imports; two renames: upstream's `ask-matt` is `ask-skills` here, and upstream's `setup-matt-pocock-skills` is `setup-agent-docs` here:
+27 skills: an entry skill that routes, specialists that do the work, and a store reference. Start a prompt with `/i-want` and the request in plain English; it applies the writing standard for the session and loads the one skill that matches the request.
 
-- Engineering: ask-skills, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-with-docs, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, retro, setup-agent-docs, tdd, to-spec, to-tickets, triage, wayfinder, wizard
-- Productivity: grill-me, grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents
+- Engineering: ask-skills, cleanup, code-review, codebase-design, diagnosing-bugs, domain-modeling, implement, implement-spec, improve-codebase-architecture, i-want, pr, prototype, research, retro, tdd, to-spec, to-tickets, triage, wayfinder, wizard, work-tracker
+- Productivity: grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents
 
-Three fork-authored skills ship with the set: `cleanup` removes finished features' local tracker state, `work-tracker` is the store reference store-using skills invoke for the work tracker's mechanics, and `update-engineering-skills` serves this repository's maintenance and is excluded from default installs.
+Three fork-authored skills ship with the set: `i-want` is the entry skill, `work-tracker` is the work tracker store's single definition (the mechanics every store-using skill invokes instead of carrying its own), and `cleanup` removes closed features' state from the store on the maintainer's explicit request. `ask-skills` is the manual step-through variant, kept until `i-want` proves itself.
 
-Each skill folder holds its SKILL.md plus its reference files, scripts, and agent metadata. Skill descriptions live in each SKILL.md and in upstream's README.
+Each skill folder holds its SKILL.md plus its reference files, scripts, and agent metadata. Skill descriptions live in each SKILL.md.
 
 ### Simplified visual guide
 
@@ -28,105 +30,50 @@ The whole flow on one canvas, from idea to committed work.
 ```mermaid
 flowchart TD
     subgraph WORKFLOW["Engineering Skills Workflow"]
-        IDEA(["IDEAS - feature, plan, or request"])
-        IDEA --> FOREIGN
-        IDEA --> OWNED
+        START(["/i-want + request in plain English"])
+        START --> ROUTE{"i-want routes"}
 
-        FOREIGN(["Foreign Repo"])
-        FOREIGN --> GRILL_ME
+        ROUTE -->|"Small request"| ANSWER(["Answered directly"])
+        ROUTE -->|"Shaping work"| GRILLING
+        ROUTE -->|"Raw issue"| TRIAGE
 
-        OWNED(["Owned Repo"])
-        OWNED --> GRILL_DOCS
-        OWNED --> WF
+        ISSUES(["External issue tracker<br/>(designated in the prompt)"]) --> TRIAGE
 
-        GRILL_ME["/grill-me<br/>(stateless)"]
-        GRILL_ME -->|"-"| GRILLING
+        TRIAGE["triage"] --> POLISH{"Needs fleshing out?"}
+        POLISH -->|"Yes"| TOSPEC
+        POLISH -->|"No"| IMPL
 
-        GRILL_DOCS["/grill-with-docs<br/>(paper trail)"]
-        GRILL_DOCS -->|"-"| DM
-
-        WF["/wayfinder<br/>(multi-session)"]
-        WF --> MAP
-
-        GRILLING["grilling"]
+        GRILLING["grilling<br/>(with domain-modeling<br/>when a store exists)"]
         GRILLING --> SHARED
 
-        DM["domain-modeling"]
-        DM --> GLOSSARY
+        DM["domain-modeling"] --> DOCS[("Glossary + ADRs<br/>(promoted to committed docs/<br/>in this repository)")]
 
-        GLOSSARY[("docs/adr/ + docs/glossary.md")]
-        GLOSSARY --> GRILLING
+        SHARED(["Shared understanding"]) --> TOSPEC
+        RESEARCH["research"] -.-> STORE
 
-        MAP[("Map of decisions/tasks")]
-        MAP --> DM
-        MAP -.-> RESEARCH
-
-        RESEARCH["research"]
-        RESEARCH -.-> MAP
-        RESEARCH -.-> RESEARCH_EFFORT
-
-        RESEARCH_EFFORT[("docs/tmp/research/ + docs/tasks/effort/research/")]
-        RESEARCH_EFFORT -.-> RESEARCH
-
-        SHARED(["Shared understanding<br/>(conversation)"])
-        SHARED --> TOSPEC
-        SHARED -->|"Small change"| IMPL
-
-        INBOX(["INBOX - Issues you didn't create"])
-        INBOX --> NOTOWN
-
-        NOTOWN(["Not your issues"])
-        NOTOWN --> TRIAGE
-
-        TRIAGE["/triage<br/>(-)"]
-        TRIAGE --> POLISH
-
-        POLISH{"Needs polish?"}
-        POLISH --> DM
-        POLISH --> SHARP
-
-        SHARP(["Already sharp"])
-        SHARP -->|"-"| TOSPEC
-
-        TOSPEC["/to-spec"]
-        TOSPEC --> SPEC
-
-        SPEC[("Tracker Spec")]
+        TOSPEC["/to-spec"] --> SPEC
+        SPEC[("Work tracker: .git/agent-docs<br/>dev/<feature>/spec.md")]
         SPEC -->|"Single ticket scope"| IMPL
         SPEC --> TOTICKETS
 
-        TOTICKETS["/to-tickets"]
-        TOTICKETS --> TICKETS
-
-        TICKETS[("Tracker Tickets")]
+        TOTICKETS["/to-tickets"] --> TICKETS[("dev/<feature>/tickets/NN-slug.md")]
         TICKETS --> IMPL
         TICKETS --> IMPLSPEC
 
-        IMPL["/implement<br/>(manual)"]
-        IMPL --> TDD
-
-        TDD["tdd<br/>(agreed seams)"]
-        TDD --> CR
-
-        IMPLSPEC["/implement-spec<br/>(subagents)"]
-        IMPLSPEC --> IMPLSUBS
-
-        IMPLSUBS["implement + tdd<br/>(per ticket)"]
-        IMPLSUBS -.-> INTEG
-        IMPLSUBS --> CR
-
-        INTEG[("Integration branch to merge resolved tickets")]
+        IMPL["/implement"] --> TDD
+        IMPLSPEC["/implement-spec<br/>(subagents)"] --> IMPLSUBS["implement + tdd<br/>(per ticket)"]
+        IMPLSUBS -.-> INTEG[("Integration branch<br/>merges resolved tickets")]
         INTEG -.-> IMPLSUBS
 
-        CR["code-review<br/>(Standards axis + Spec axis)"]
-        CR --> COMMIT
-        CR -.-> FIX
-
-        FIX(["Fix findings"])
+        TDD["tdd<br/>(agreed seams)"] --> CR
+        CR["code-review<br/>(Standards axis + Spec axis)"] --> COMMIT(["Commit to current branch"])
+        CR -.-> FIX(["Fix findings"])
         FIX -.-> CR
 
-        COMMIT(["Commit to current branch"])
+        COMMIT -.-> CLEANUP["cleanup<br/>(explicit request only)"]
+        CLEANUP --> REMOVED[("Feature state removed from the store;<br/>glossary and ADRs persist")]
 
+        STORE[("Store: .git/agent-docs<br/>worktree of branch agent-docs<br/>shared by all linked worktrees")]
     end
 
     classDef user fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -135,16 +82,16 @@ flowchart TD
     classDef decision fill:#f3e8ff,stroke:#7e22ce,color:#581c87
     classDef situation fill:#f1f5f9,stroke:#64748b,color:#0f172a
 
-    class GRILL_ME,GRILL_DOCS,WF,TRIAGE,TOSPEC,TOTICKETS,IMPL,IMPLSPEC user
-    class GRILLING,DM,RESEARCH,TDD,CR,FIX,IMPLSUBS auto
-    class GLOSSARY,INTEG,MAP,SHARED,RESEARCH_EFFORT,SPEC,TICKETS,COMMIT artifact
-    class POLISH decision
-    class IDEA,INBOX situation
+    class START,IMPL,IMPLSPEC,TOSPEC,TOTICKETS user
+    class GRILLING,DM,RESEARCH,TRIAGE,TDD,CR,FIX,IMPLSUBS,CLEANUP auto
+    class SPEC,TICKETS,DOCS,INTEG,STORE,REMOVED,COMMIT,ANSWER artifact
+    class ROUTE,POLISH decision
+    class ISSUES,SHARED situation
 ```
 
-## Divergences from upstream
+## Upstream
 
-Derivation from upstream is one-directional: Matt's updates and improvements are imported here periodically. Every deliberate divergence and its reason is listed in [docs/divergences.md](docs/divergences.md), one entry per live divergence, maintained in place: a skill edit updates its divergence's entry or adds one, which is what keeps each import a deliberate act.
+Derivation from upstream is one-directional: updates flow from Matt's repository into this one, never back. The marker line at the top records when upstream was last reviewed; a fresh review is an ordinary research request, not an import process.
 
 ## License
 
