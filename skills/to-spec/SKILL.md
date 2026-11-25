@@ -1,12 +1,12 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec published to the work tracker: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you (the repo's `docs/agents/` files or the conversation). If not, use the **fallback root**: a stand-in repository root in the OS temp directory at `%TEMP%/<repo-slug>/` (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows; the slug is `<owner>-<repo>` from the git remote when one exists, else the checkout directory's name), with a local markdown tracker under it at `docs/tasks/` and the default triage label vocabulary. Every `docs/` convention reads under the fallback root; write nothing into the real repo. State the fallback path to the user. The fallback root is disposable - the OS may clear it, so confirm it exists at session start and never treat it as durable.
+Call the Skill tool with "work-tracker" for the store's location, layout, and degradation; the spec is written at `dev/<feature>/spec.md` in the store, never into the repo's tree. If the store is unavailable, follow its degradation guidance: the spec stays in-session, stated to the user.
 
 ## Process
 
@@ -16,9 +16,15 @@ The issue tracker and triage label vocabulary should have been provided to you (
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the tracker path the issue-tracker config defines, `docs/tasks/<feature-slug>/spec.md` by default. Apply the `ready-for-agent` triage label; no need for additional triage. Any research the feature consumed from `docs/tmp/` moves into the feature's `research/` directory at publish time (`git mv docs/tmp/<topic>.md docs/tasks/<feature-slug>/research/<topic>.md`), so the research is removed with the feature's state.
+3. Write the spec using the template below and publish it to the store at `dev/<feature>/spec.md` (the template's Status line is the first line of the file). Commit the store. Any research the feature consumed from `dev/<topic>.md` moves into the feature's research directory at publish time (move it inside the store to `dev/<feature>/research/<topic>.md`), so the research is removed with the feature's state.
+
+When the conversation ends in declining the request, write it as a feature spec with `Status: out-of-scope`: the problem as the user asked for it, and the reason it is declined. A rejected request is kept for dedup - later requests to the same end read it instead of re-arguing the idea - and cleanup never removes it.
 
 <spec-template>
+
+Status: ready-for-agent
+
+# <Feature title>
 
 ## Problem Statement
 

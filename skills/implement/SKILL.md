@@ -6,7 +6,11 @@ disable-model-invocation: true
 
 Implement the work described by the user in the spec or tickets.
 
-If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+Call the Skill tool with "work-tracker" for the store's location and layout; specs and tickets live in the store, never in the repo's tree.
+
+If the user passes a ticket reference, read it from the store (`dev/<feature>/tickets/NN-slug.md`) and state its title before starting. If the reference is ambiguous, ask.
+
+Set the ticket's Status line to `claimed` when you start and `resolved` when the work is done and committed; commit the store with each change.
 
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
