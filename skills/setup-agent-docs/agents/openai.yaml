@@ -1,5 +1,0 @@
-interface:
-  display_name: "Setup Agent Docs"
-  short_description: "Configure or reconfigure a repo's engineering-skills setup"
-policy:
-  allow_implicit_invocation: false

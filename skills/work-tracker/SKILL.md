@@ -64,4 +64,4 @@ A failed store commit usually sits on the maintainer's machine - a signing key o
 
 ## Transfer
 
-Branch agent-docs moves between machines by explicit push and pull, user-initiated, of that branch only. Nothing pushes automatically, ever.
+Branch agent-docs moves between machines by explicit push and pull, user-initiated, of that branch only. Nothing pushes automatically, ever, and that covers the repository's own branches too: the skills commit, while a push, force push, or shared-history rewrite happens only on an explicit maintainer request.
