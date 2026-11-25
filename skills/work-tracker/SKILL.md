@@ -53,6 +53,15 @@ When the agent promotes the glossary or ADRs into the repo's committed docs/, th
 - Git present, directory not a repo: run git init first, then create the store as above.
 - Git absent, .git not writable, or worktree creation fails: there is no store. Skills degrade to their no-state behavior - everything stays in-session - and say so to the user.
 
+## When a store git operation fails
+
+A failed store commit usually sits on the maintainer's machine - a signing key or credential the repository cannot see - so diagnosing inside the repository cannot fix it. When a commit or push fails with an error about signing, passphrases, credentials, or hooks:
+
+- Do not disable the requirement (`--no-gpg-sign`, `--no-verify`), do not edit signing or pinentry configuration, and do not restart gpg or credential agents: a restart flushes whatever the maintainer has cached.
+- Classify the failure from the error text before reporting anything. A locked key shows a passphrase or PIN request, `bad passphrase`, or a hang. A credential failure (pushes) shows `Authentication failed`, `could not read Username`, or HTTP 401 from the remote. Everything else is unclassified, whatever the suspicion the error text raises.
+- Report the command, the exact error text, and, for a classified failure, the class with its evidence before diagnosing further. Ask permission before investigating the cause, and offer no remedy the evidence does not support.
+- With permission: for a locked key, the maintainer runs `echo | gpg --clear-sign` in their own terminal, which prompts for the key's passphrase or PIN and caches it; for a credential failure, the maintainer re-authenticates in their own terminal or browser. Retry the operation unchanged once they confirm.
+
 ## Transfer
 
 Branch agent-docs moves between machines by explicit push and pull, user-initiated, of that branch only. Nothing pushes automatically, ever.

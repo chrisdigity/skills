@@ -1,5 +1,5 @@
 interface:
   display_name: "Triage"
-  short_description: "Move issues through triage roles"
+  short_description: "Evaluate incoming issues; record work or rejection in the store"
 policy:
   allow_implicit_invocation: false
