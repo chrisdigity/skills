@@ -17,7 +17,7 @@ npx skills@latest add chrisdigity/skills
 - Engineering: ask-skills, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-with-docs, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, retro, setup-agent-docs, tdd, to-spec, to-tickets, triage, wayfinder, wizard
 - Productivity: grill-me, grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents
 
-Two fork-authored skills ship with the set: `cleanup` removes finished features' local tracker state, and `update-engineering-skills` serves this repository's maintenance and is excluded from default installs.
+Three fork-authored skills ship with the set: `cleanup` removes finished features' local tracker state, `work-tracker` is the store reference store-using skills invoke for the work tracker's mechanics, and `update-engineering-skills` serves this repository's maintenance and is excluded from default installs.
 
 Each skill folder holds its SKILL.md plus its reference files, scripts, and agent metadata. Skill descriptions live in each SKILL.md and in upstream's README.
 
