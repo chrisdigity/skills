@@ -1,6 +1,3 @@
 # project level temp config
 .agents/
 skills-lock.json
-
-# disposable
-docs/tmp/
