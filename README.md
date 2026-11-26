@@ -1,43 +1,59 @@
 # chrisdigity/skills
 
-Engineering skills for AI coding agents. The skills run zero-config: no setup step, no configuration files written into your repo - per-repo work state lives in Agent Docs, a hidden worktree checkout inside `.git` that every linked worktree shares.
+Zero-config engineering skills for AI coding agents adapted from [mattpocock/skills](https://github.com/mattpocock/skills). Use them on any repository without polluting the working tree: no setup rituals, no tracked config files, and no agent docs committed to repos you don't own.
 
-Derived from [mattpocock/skills](https://github.com/mattpocock/skills); last reviewed upstream at [6f7f783](https://github.com/mattpocock/skills/commit/6f7f7831a625f040a8e06a0e7954826b87ce775a) (2026-11-25).
+## Quickstart
 
-## How it works
-
-Start every prompt with `/i-want` and the request in plain English. It applies the writing standard for the whole session, routes to the one skill that matches, and answers directly when no specialist is needed. The routing table in `skills/i-want/SKILL.md` is the flow, kept current by the same review that keeps the skills themselves honest.
-
-The mechanics underneath:
-
-- Agent Docs hold all work state: feature specs at `dev/<feature>/spec.md`, tickets at `dev/<feature>/tickets/NN-slug.md`, research findings, and the glossary and ADRs while they live uncommitted. Nothing work-related lands in the repo tree, and Agent Docs survives `git clean` because it lives inside `.git`.
-- Specs and tickets carry status lines (`ready-for-agent`, `claimed`, `resolved`) instead of configured labels; blocked work declares its blocking edges.
-- Skills discover repo standards at runtime (steering file, lint configs, contributing docs) and follow them for code and docs; the writing standard governs agent prose unconditionally on top.
-- Glossary and ADRs start in Agent Docs; when a repo wants them committed, they are promoted into `docs/` and the promoted copy becomes authoritative. This repository runs promoted.
-
-## Skills
-
-26 skills. The routing table in `skills/i-want/SKILL.md` is the index; each skill's SKILL.md describes when to use it.
-
-- Engineering: agent-docs, cleanup, code-review, codebase-design, diagnosing-bugs, domain-modeling, implement, implement-spec, improve-codebase-architecture, i-want, pr, prototype, research, retro, tdd, to-spec, to-tickets, triage, wayfinder, wizard
-- Productivity: grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents
-
-## Differences from upstream
-
-- No setup ritual: no setup skill, no managed blocks, no docs conventions to populate before the first useful command.
-- One entry point routes: upstream skills are each invoked directly; here `/i-want` classifies the request and loads the single best match.
-- Work state lives inside `.git` on branch `agent-docs`, invisible to `git status` and `git clean`, rather than tracked files in the repo.
-- Issues stay in your existing tracker (GitHub Issues or anything else you designate); the skills read them and never create an issue store.
-- Upstream updates flow one way, never back; a fresh upstream review is an ordinary research request, recorded by updating the marker line's commit.
-
-## Install
-
-The skills CLI requires Node.js 22.20 or later. From any project:
+Requires Node.js 22.20+. Install from any project directory:
 
 ```bash
 npx skills@latest add chrisdigity/skills
 ```
 
-## License
+Start any prompt with `/i-want` followed by your request in plain English:
 
-This repository is MIT licensed; see [LICENSE.md](LICENSE.md). The copyright line credits Matt Pocock, whose skill set this repository adapts.
+```text
+/i-want to turn this rough idea into a spec and tickets
+/i-want to diagnose why the auth middleware drops headers on redirect
+/i-want a code review on my uncommitted changes
+/i-want a prototype for a local SQLite cache layer
+```
+
+`/i-want` classifies your request, loads the single best match from the available skills, injects the session writing standard, and gets to work. If no specialist skill fits, it answers directly.
+
+## Why the adaptation?
+
+Upstream `mattpocock/skills` assumes you own the repository and can commit specialized agent documentation, managed blocks, and setup configs into it. This adaptation makes the workflow portable across any codebase:
+
+* Zero repo footprint: Specs, tickets, and research live on an isolated `agent-docs` branch checked out inside `.git`. Nothing appears in `git status`, nothing gets wiped by `git clean`, and every linked worktree shares the same state.
+* One entry point: Instead of memorizing individual slash commands, `/i-want` routes your plain-English intent automatically (see `skills/i-want/SKILL.md`).
+* No setup ritual: Skip initialization scripts and convention files. Skills discover your repo's existing lint rules, steering files, and contributing docs at runtime.
+* Uses your existing tracker: Reads GitHub Issues (or whatever tracker you specify) rather than maintaining a separate issue store.
+
+## Available skills
+
+- Engineering: `agent-docs`, `cleanup`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `implement-spec`, `improve-codebase-architecture`, `i-want`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
+- Productivity: `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `writing-for-agents`
+
+You can invoke any skill directly (like `/code-review` or `/tdd`), though starting with `/i-want` is recommended. Individual skills only carry task instructions, whereas `/i-want` acts as the session wrapper that loads the plain-ASCII writing standard, propagates it to spawned subagents, and notes mid-session context compaction.
+
+The plain-ASCII writing standard prioritizes direct, natural-sounding technical prose so engineering docs and agent output remain unambiguous and complete. The trade-off is that `/i-want` intentionally suppresses stylistic formatting, making it ill-suited for drafting decorative READMEs, marketing copy, or rich unicode layouts. For those tasks, invoke the underlying skill directly or run without `/i-want`.
+
+## Under the hood
+
+* Agent Docs layout: Work state lives inside `.git` (`dev/<feature>/spec.md`, `dev/<feature>/tickets/NN-slug.md`, research notes, and drafts). Specs and tickets track state via inline status lines (`ready-for-agent`, `claimed`, `resolved`) and explicit blocking edges.
+* Promoting docs: Glossaries and ADRs start inside `.git` and can be promoted to tracked `docs/` when a repo wants them committed (this repo runs promoted).
+* Upstream syncs: Changes flow one-way from `mattpocock/skills`. Syncing is handled as a standard research task and tracked via the commit hash below.
+* Reading Agent Docs: IDE file trees hide `.git`, but the checkout holds ordinary files. In a terminal, from the repo root:
+
+```bash
+git ls-tree -r agent-docs --name-only         # everything Agent Docs tracks
+git show agent-docs:dev/<feature>/spec.md     # read a spec before approving it
+code .git/agent-docs                          # open the whole store as a folder
+```
+
+## License and credits
+
+MIT licensed. See [LICENSE.md](LICENSE.md).
+
+Heavily adapted from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (last synced at [6f7f783](https://github.com/mattpocock/skills/commit/6f7f7831a625f040a8e06a0e7954826b87ce775a)).
