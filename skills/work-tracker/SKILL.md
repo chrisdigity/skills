@@ -15,7 +15,7 @@ The store is a git worktree checkout of branch agent-docs, at agent-docs/ inside
 store="$(git rev-parse --git-common-dir)/agent-docs"
 ```
 
-The printed path locates the main gitdir from wherever the command runs - repo root, a subdirectory, or a linked worktree - so $store resolves to the same directory from every working tree, and all of them share one store. The directory's presence is the store's existence, whether or not branch agent-docs has its first commit yet.
+The printed path is relative to the current directory: from a subdirectory it reads `../.git`, so a path anchored from elsewhere in the repo does not resolve. Run the command from the repo root, or use the printed path unanchored from the current directory. From repo root, a subdirectory, or a linked worktree, the same command resolves the same store, and all of them share one store. The directory's presence is the store's existence, whether or not branch agent-docs has its first commit yet.
 
 ## Creation
 

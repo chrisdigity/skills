@@ -36,8 +36,8 @@ Gather context: the full body and comments, author and dates; for a pull request
 
 Run two checks:
 
-- **Redundancy.** Search for an existing implementation of the requested behavior by domain concept, not just the request's wording. If it already exists, report where it lives: already built is not a rejection, and it is never recorded as out-of-scope.
-- **Prior rejection.** Read the store's out-of-scope specs before evaluating the request, and surface any that resembles it - matching by concept, not keyword: "night theme" matches a spec rejecting dark mode. If one matches, present the prior reason and ask whether it still holds before re-arguing the idea.
+- Redundancy: search for an existing implementation of the requested behavior by domain concept, not just the request's wording. If it already exists, report where it lives: already built is not a rejection, and it is never recorded as out-of-scope.
+- Prior rejection: read the store's out-of-scope specs before evaluating the request, and surface any that resembles it - matching by concept, not keyword: "night theme" matches a spec rejecting dark mode. If one matches, present the prior reason and ask whether it still holds before re-arguing the idea.
 
 Verify the claim where it can be verified: for a bug, reproduce it from the reporter's steps; for a pull request, confirm the diff does what it claims. Report what happened: confirmed (with the code path), failed, or not enough detail to tell.
 
@@ -45,13 +45,13 @@ Verify the claim where it can be verified: for a bug, reproduce it from the repo
 
 Give a recommendation with reasoning: a brief codebase summary relevant to the request, the redundancy and prior-rejection findings, and the verification result. If the request is thin on detail, say exactly what is missing and let the user decide whether to ask the reporter. Wait for the user's decision.
 
-If the request needs fleshing out before it can be judged, call the Skill tool with "grilling" and ask it into shape a round of questions at a time, updating the store's glossary and ADRs inline as decisions land.
+If the request needs fleshing out before it can be judged, call the Skill tool with "grilling" and shape the request through its rounds of questions - each round asks the questions whose prerequisites have settled, then waits for the answers - updating the store's glossary and ADRs inline as decisions land.
 
 ### 4. Record the outcome
 
-- **Rejected.** Write a feature spec at `dev/<feature>/spec.md` with `Status: out-of-scope` as the first line: the problem as the requester asked for it, and the reason it is declined. Follow the spec template in the to-spec skill (read that skill's SKILL.md for the template; the store's layout section shows where the file goes). If an out-of-scope spec for the same concept already exists, record this request against it instead of writing a new spec. Commit the store.
-- **Accepted.** Write the feature spec the same way, with the template's default Status, or recommend /to-spec if the conversation has already done the synthesis work. Commit the store. Recommend /to-tickets when the spec implies more than one slice.
-- **Addressable as-is.** Handle it in conversation and store nothing.
+- Rejected: write a feature spec at `dev/<feature>/spec.md` with `Status: out-of-scope` as the first line: the problem as the requester asked for it, and the reason it is declined. Follow the spec template in the to-spec skill (read that skill's SKILL.md for the template; the store's layout section shows where the file goes). If an out-of-scope spec for the same concept already exists, record this request against it instead of writing a new spec. Commit the store.
+- Accepted: write the feature spec the same way, with the template's default Status, or recommend /to-spec if the conversation has already done the synthesis work. Commit the store. Recommend /to-tickets when the spec implies more than one slice.
+- Addressable as-is: handle it in conversation and store nothing.
 
 Closing the issue in the source, commenting on it, or labeling it happens only when the user asks. Never close or modify an issue unprompted.
 

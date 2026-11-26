@@ -27,5 +27,5 @@ Cleanup never runs automatically. The skills that build a feature end at the com
 
 For every removal:
 
-1. **Containment check.** Nothing outside the directory may reference anything inside it. Scan the glossary, the ADRs, the steering file, the other `dev/` directories, and any research outside the directory for references into it. If one is found, surface it and stop; the removal does not proceed until the reference is resolved.
-2. **Remove the directory and commit the store.** The store branch's history retains it.
+1. Containment check: nothing outside the directory may reference anything inside it. Scan the glossary, the ADRs, the steering file, the other `dev/` directories, and any research outside the directory for references into it. If one is found, surface it and stop; the removal does not proceed until the reference is resolved.
+2. Remove the directory and commit the store. The store branch's history retains it.
