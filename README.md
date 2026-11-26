@@ -42,7 +42,7 @@ The plain-ASCII writing standard prioritizes direct, natural-sounding technical 
 ## Under the hood
 
 * Agent Docs layout: Work state lives inside `.git` (`dev/<feature>/spec.md`, `dev/<feature>/tickets/NN-slug.md`, research notes, and drafts). Specs and tickets track state via inline status lines (`ready-for-agent`, `claimed`, `resolved`) and explicit blocking edges.
-* Promoting docs: Glossaries and ADRs start inside `.git` and can be promoted to tracked `docs/` when a repo wants them committed (this repo runs promoted).
+* Promoting docs: Glossaries and ADRs live in Agent Docs; when a repo wants them versioned visibly, promotion copies them to tracked `docs/` and the promoted copy becomes authoritative. This repository keeps them in Agent Docs.
 * Upstream syncs: Changes flow one-way from `mattpocock/skills`. Syncing is handled as a standard research task and tracked via the commit hash below.
 * Reading Agent Docs: IDE file trees hide `.git`, but the checkout holds ordinary files. In a terminal, from the repo root:
 
