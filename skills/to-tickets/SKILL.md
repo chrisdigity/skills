@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets published to the work tracker, each declaring its blocking edges and a Status line."
+description: "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets published to Agent Docs, each declaring its blocking edges and a Status line."
 disable-model-invocation: true
 ---
 
@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-Call the Skill tool with "work-tracker" for the store's location, layout, and degradation; tickets are written at `dev/<feature>/tickets/NN-slug.md` in the store, never into the repo's tree. If the source is a feature spec already in the store, the tickets land in that feature's `tickets/` directory. If no spec names the feature, agree the feature name with the user first: tickets need a feature directory.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation; tickets are written at `dev/<feature>/tickets/NN-slug.md` in Agent Docs, never into the repo's tree. If the source is a feature spec already in Agent Docs, the tickets land in that feature's `tickets/` directory. If no spec names the feature, agree the feature name with the user first: tickets need a feature directory.
 
-Raw issues in the issue tracker are a source like any other text: read them when the user passes a reference, and never write to the issue tracker - the store is this skill's only destination.
+Raw issues in the issue tracker are a source like any other text: read them when the user passes a reference, and never write to the issue tracker - Agent Docs is this skill's only destination.
 
 ## Process
 
@@ -57,9 +57,9 @@ Ask the user:
 
 Iterate until the user approves the breakdown.
 
-### 5. Publish the tickets to the store
+### 5. Publish the tickets to Agent Docs
 
-Write one file per ticket under `dev/<feature>/tickets/`, named `NN-slug.md`, numbered from `01` in dependency order (blockers first). One ticket per file, never a single combined file. Each file uses the template below; each one's "Blocked by" lists the numbers/titles it depends on. Commit the store.
+Write one file per ticket under `dev/<feature>/tickets/`, named `NN-slug.md`, numbered from `01` in dependency order (blockers first). One ticket per file, never a single combined file. Each file uses the template below; each one's "Blocked by" lists the numbers/titles it depends on. Commit Agent Docs.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 

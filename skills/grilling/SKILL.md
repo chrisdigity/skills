@@ -31,4 +31,4 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 ## Capturing the domain
 
-Decisions made during the interview often deserve recording. With a working directory, call the Skill tool with "domain-modeling" and let it keep the glossary and ADRs current as terms resolve and decisions land; it resolves the store through the work-tracker skill, so where no store can exist it degrades to in-session. With no working directory, skip it: nothing is written anywhere, and the shared understanding lives in this conversation alone.
+Decisions made during the interview often deserve recording. With a working directory, call the Skill tool with "domain-modeling" and let it keep the glossary and ADRs current as terms resolve and decisions land; it resolves Agent Docs through the agent-docs skill, so where Agent Docs cannot exist it degrades to in-session. With no working directory, skip it: nothing is written anywhere, and the shared understanding lives in this conversation alone.

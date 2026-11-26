@@ -1,6 +1,6 @@
 # Glossary format
 
-The glossary is `glossary.md` in the work tracker's store; once promoted it is `docs/glossary.md` in the repo, and the promoted copy is authoritative. The domain-modeling skill owns where the file lives and when it is promoted.
+The glossary is `glossary.md` in Agent Docs; once promoted it is `docs/glossary.md` in the repo, and the promoted copy is authoritative. The domain-modeling skill owns where the file lives and when it is promoted.
 
 ## Structure
 

@@ -34,7 +34,7 @@ Use this template for writing the PR body:
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from the repo's glossary; the work-tracker skill gives its location (the store's `glossary.md`, or the promoted copy in the repo's committed docs).
+Skip all preambles and keep prose brief. Use the user's domain language from the repo's glossary; the agent-docs skill gives its location (`glossary.md` in Agent Docs, or the promoted copy in the repo's committed docs).
 
 ### Summary
 

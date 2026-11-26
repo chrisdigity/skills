@@ -1,12 +1,12 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec published to the work tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec published to Agent Docs: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Call the Skill tool with "work-tracker" for the store's location, layout, and degradation; the spec is written at `dev/<feature>/spec.md` in the store, never into the repo's tree. If the store is unavailable, follow its degradation guidance: the spec stays in-session, stated to the user.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation; the spec is written at `dev/<feature>/spec.md` in Agent Docs, never into the repo's tree. If Agent Docs is unavailable, follow its degradation guidance: the spec stays in-session, stated to the user.
 
 ## Process
 
@@ -16,7 +16,7 @@ Call the Skill tool with "work-tracker" for the store's location, layout, and de
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below and publish it to the store at `dev/<feature>/spec.md` (the template's Status line is the first line of the file). Commit the store. Any research the feature consumed from `dev/<topic>.md` moves into the feature's research directory at publish time (move it inside the store to `dev/<feature>/research/<topic>.md`), so the research is removed with the feature's state.
+3. Write the spec using the template below and publish it to Agent Docs at `dev/<feature>/spec.md` (the template's Status line is the first line of the file). Commit Agent Docs. Any research the feature consumed from `dev/<topic>.md` moves into the feature's research directory at publish time (move it inside Agent Docs to `dev/<feature>/research/<topic>.md`), so the research is removed with the feature's state.
 
 When the conversation ends in declining the request, write it as a feature spec with `Status: out-of-scope`: the problem as the user asked for it, and the reason it is declined. A rejected request is kept for dedup - later requests to the same end read it instead of re-arguing the idea - and cleanup never removes it.
 

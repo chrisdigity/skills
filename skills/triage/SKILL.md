@@ -1,6 +1,6 @@
 ---
 name: triage
-description: "Work through incoming issues from the issue sources the prompt designates: evaluate each against the codebase and the store's prior rejections, and sort it into work or a recorded rejection. Use this when the user wants to triage issues."
+description: "Work through incoming issues from the issue sources the prompt designates: evaluate each against the codebase and Agent Docs' prior rejections, and sort it into work or a recorded rejection. Use this when the user wants to triage issues."
 disable-model-invocation: true
 ---
 
@@ -16,13 +16,13 @@ Two things triage never does: it never creates an issue store, and it never crea
 
 If no source is designated, say so and ask which to read before evaluating anything.
 
-Call the Skill tool with "work-tracker" for the store's location, layout, and degradation. The store holds triage's outcomes:
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation. Agent Docs holds triage's outcomes:
 
 - A rejected request is a feature spec with `Status: out-of-scope` at `dev/<feature>/spec.md`, kept for dedup; cleanup never removes one.
 - An issue that needs fleshing out becomes a feature spec at `dev/<feature>/spec.md`, ready for tickets.
 - An issue addressable as-is is handled in conversation and stored nowhere.
 
-The source's own states and labels are read as they are; triage applies no label vocabulary of its own. The record of an outcome is the store's Status lines, the same convention the other skills use: accepted work is a spec ready for tickets, a rejection is a spec with `Status: out-of-scope`.
+The source's own states and labels are read as they are; triage applies no label vocabulary of its own. The record of an outcome is the Status lines in Agent Docs, the same convention the other skills use: accepted work is a spec ready for tickets, a rejection is a spec with `Status: out-of-scope`.
 
 ## Process
 
@@ -37,7 +37,7 @@ Gather context: the full body and comments, author and dates; for a pull request
 Run two checks:
 
 - Redundancy: search for an existing implementation of the requested behavior by domain concept, not just the request's wording. If it already exists, report where it lives: already built is not a rejection, and it is never recorded as out-of-scope.
-- Prior rejection: read the store's out-of-scope specs before evaluating the request, and surface any that resembles it - matching by concept, not keyword: "night theme" matches a spec rejecting dark mode. If one matches, present the prior reason and ask whether it still holds before re-arguing the idea.
+- Prior rejection: read Agent Docs' out-of-scope specs before evaluating the request, and surface any that resembles it - matching by concept, not keyword: "night theme" matches a spec rejecting dark mode. If one matches, present the prior reason and ask whether it still holds before re-arguing the idea.
 
 Verify the claim where it can be verified: for a bug, reproduce it from the reporter's steps; for a pull request, confirm the diff does what it claims. Report what happened: confirmed (with the code path), failed, or not enough detail to tell.
 
@@ -45,16 +45,16 @@ Verify the claim where it can be verified: for a bug, reproduce it from the repo
 
 Give a recommendation with reasoning: a brief codebase summary relevant to the request, the redundancy and prior-rejection findings, and the verification result. If the request is thin on detail, say exactly what is missing and let the user decide whether to ask the reporter. Wait for the user's decision.
 
-If the request needs fleshing out before it can be judged, call the Skill tool with "grilling" and shape the request through its rounds of questions - each round asks the questions whose prerequisites have settled, then waits for the answers - updating the store's glossary and ADRs inline as decisions land.
+If the request needs fleshing out before it can be judged, call the Skill tool with "grilling" and shape the request through its rounds of questions - each round asks the questions whose prerequisites have settled, then waits for the answers - updating Agent Docs' glossary and ADRs inline as decisions land.
 
 ### 4. Record the outcome
 
-- Rejected: write a feature spec at `dev/<feature>/spec.md` with `Status: out-of-scope` as the first line: the problem as the requester asked for it, and the reason it is declined. Follow the spec template in the to-spec skill (read that skill's SKILL.md for the template; the store's layout section shows where the file goes). If an out-of-scope spec for the same concept already exists, record this request against it instead of writing a new spec. Commit the store.
-- Accepted: write the feature spec the same way, with the template's default Status, or recommend /to-spec if the conversation has already done the synthesis work. Commit the store. Recommend /to-tickets when the spec implies more than one slice.
+- Rejected: write a feature spec at `dev/<feature>/spec.md` with `Status: out-of-scope` as the first line: the problem as the requester asked for it, and the reason it is declined. Follow the spec template in the to-spec skill (read that skill's SKILL.md for the template; the agent-docs skill's layout section shows where the file goes). If an out-of-scope spec for the same concept already exists, record this request against it instead of writing a new spec. Commit Agent Docs.
+- Accepted: write the feature spec the same way, with the template's default Status, or recommend /to-spec if the conversation has already done the synthesis work. Commit Agent Docs. Recommend /to-tickets when the spec implies more than one slice.
 - Addressable as-is: handle it in conversation and store nothing.
 
 Closing the issue in the source, commenting on it, or labeling it happens only when the user asks. Never close or modify an issue unprompted.
 
 ## Resuming a previous session
 
-If the issues under evaluation carry prior triage notes or earlier decisions recorded in the store, read them first, check what has been answered or decided since, and present an updated picture before continuing.
+If the issues under evaluation carry prior triage notes or earlier decisions recorded in Agent Docs, read them first, check what has been answered or decided since, and present an updated picture before continuing.

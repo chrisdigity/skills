@@ -9,13 +9,13 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## Where the domain files live
 
-Call the Skill tool with "work-tracker" for the store's location, layout, and degradation. The glossary and ADRs are store contents: `glossary.md` and `adr/` in the store, until promotion. Where promotion has already happened, the promoted copies in the repo's committed docs are authoritative and the store's copies yield to them; read and update those instead.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation. The glossary and ADRs are Agent Docs contents: `glossary.md` and `adr/` in Agent Docs, until promotion. Where promotion has already happened, the promoted copies in the repo's committed docs are authoritative and Agent Docs' copies yield to them; read and update those instead.
 
-Create files lazily: only when there is something to write. The glossary is created when the first term is resolved, and `adr/` when the first ADR is needed. Where the store is unavailable, follow the work-tracker's degradation: everything stays in-session, stated to the user.
+Create files lazily: only when there is something to write. The glossary is created when the first term is resolved, and `adr/` when the first ADR is needed. Where Agent Docs is unavailable, follow its degradation: everything stays in-session, stated to the user.
 
 ## Promotion
 
-The store holds the glossary and ADRs while they are working state. Promote them into committed repo docs at your own discretion - no need to gate each edit on the user: judge from the repo whether it wants them (a committed `docs/` tree the maintainer curates is a yes; a foreign repo is a no), and say so when you promote. Promotion copies `glossary.md` to `docs/glossary.md` and `adr/` to `docs/adr/`, and commits them to the repo's branch - the one place domain docs enter the repo's git. From then on the promoted location is authoritative: update it there, never the store's copy.
+Agent Docs holds the glossary and ADRs while they are working state. Promote them into committed repo docs at your own discretion - no need to gate each edit on the user: judge from the repo whether it wants them (a committed `docs/` tree the maintainer curates is a yes; a foreign repo is a no), and say so when you promote. Promotion copies `glossary.md` to `docs/glossary.md` and `adr/` to `docs/adr/`, and commits them to the repo's branch - the one place domain docs enter the repo's git. From then on the promoted location is authoritative: update it there, never Agent Docs' copy.
 
 ## During the session
 

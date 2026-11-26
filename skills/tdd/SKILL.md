@@ -7,7 +7,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
-When exploring the codebase, read the project's domain glossary so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching. Both live in the work tracker's store - call the Skill tool with "work-tracker" for the location - and where they have been promoted into committed docs, the promoted location is authoritative.
+When exploring the codebase, read the project's domain glossary so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching. Both live in Agent Docs - call the Skill tool with "agent-docs" for the location - and where they have been promoted into committed docs, the promoted location is authoritative.
 
 ## What a good test is
 

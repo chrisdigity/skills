@@ -1,6 +1,6 @@
 # ADR format
 
-ADRs are markdown files in the store's `adr/` directory (or the promoted `docs/adr/`, which is authoritative once promotion has happened; the domain-modeling skill owns where they live). They use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ADRs are markdown files in Agent Docs' `adr/` directory (or the promoted `docs/adr/`, which is authoritative once promotion has happened; the domain-modeling skill owns where they live). They use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
 Create the `adr/` directory lazily: only when the first ADR is needed.
 

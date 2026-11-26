@@ -27,7 +27,7 @@ Prompt each sub-agent with a separate technical brief (file paths, coupling deta
 - Agent 3: "Optimise for the most common caller: make the default case trivial."
 - Agent 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
 
-Include both [SKILL.md](SKILL.md) vocabulary and the project's glossary vocabulary in the brief (the work-tracker skill gives the glossary's location) so each sub-agent names things consistently with the architecture language and the domain language. Each brief also carries the writing standard's rules, verbatim, so the sub-agents' output reads in the same voice as direct work; i-want carries the standard.
+Include both [SKILL.md](SKILL.md) vocabulary and the project's glossary vocabulary in the brief (the agent-docs skill gives the glossary's location) so each sub-agent names things consistently with the architecture language and the domain language. Each brief also carries the writing standard's rules, verbatim, so the sub-agents' output reads in the same voice as direct work; i-want carries the standard.
 
 Each sub-agent outputs:
 
