@@ -1,6 +1,6 @@
 # chrisdigity/skills
 
-Engineering skills for AI coding agents, adapted from [mattpocock/skills](https://github.com/mattpocock/skills). The skills run zero-config: no setup step, no configuration files written into your repo - per-repo work state lives in the work tracker, a hidden store inside `.git` that every linked worktree shares. This repository demonstrates the design it ships: its glossary and ADRs are promoted into the committed `docs/` directory, which is the authoritative location.
+Engineering skills for AI coding agents. The skills run zero-config: no setup step, no configuration files written into your repo - per-repo work state lives in the work tracker, a hidden store inside `.git` that every linked worktree shares. This repository demonstrates the design it ships: its glossary and ADRs are promoted into the committed `docs/` directory, which is the authoritative location.
 
 Derived from [mattpocock/skills](https://github.com/mattpocock/skills); last reviewed upstream: 2026-11-26.
 
