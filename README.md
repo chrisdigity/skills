@@ -1,6 +1,6 @@
 # chrisdigity/skills
 
-Engineering skills for AI coding agents. The skills run zero-config: no setup step, no configuration files written into your repo - per-repo work state lives in the work tracker, a hidden store inside `.git` that every linked worktree shares. This repository demonstrates the design it ships: its glossary and ADRs are promoted into the committed `docs/` directory, which is the authoritative location.
+Engineering skills for AI coding agents. The skills run zero-config: no setup step, no configuration files written into your repo - per-repo work state lives in Agent Docs, a hidden worktree checkout inside `.git` that every linked worktree shares. This repository demonstrates the design it ships: its glossary and ADRs are promoted into the committed `docs/` directory, which is the authoritative location.
 
 Derived from [mattpocock/skills](https://github.com/mattpocock/skills); last reviewed upstream: 2026-11-26.
 
@@ -14,12 +14,12 @@ npx skills@latest add chrisdigity/skills
 
 ## Skills
 
-26 skills: an entry skill that routes, specialists that do the work, and a store reference. Start a prompt with `/i-want` and the request in plain English; it applies the writing standard for the session and loads the one skill that matches the request.
+26 skills: an entry skill that routes, specialists that do the work, and the Agent Docs reference. Start a prompt with `/i-want` and the request in plain English; it applies the writing standard for the session and loads the one skill that matches the request.
 
-- Engineering: cleanup, code-review, codebase-design, diagnosing-bugs, domain-modeling, implement, implement-spec, improve-codebase-architecture, i-want, pr, prototype, research, retro, tdd, to-spec, to-tickets, triage, wayfinder, wizard, work-tracker
+- Engineering: agent-docs, cleanup, code-review, codebase-design, diagnosing-bugs, domain-modeling, implement, implement-spec, improve-codebase-architecture, i-want, pr, prototype, research, retro, tdd, to-spec, to-tickets, triage, wayfinder, wizard
 - Productivity: grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents
 
-Three fork-authored skills ship with the set: `i-want` is the entry skill, `work-tracker` is the work tracker store's single definition (the mechanics every store-using skill invokes instead of carrying its own), and `cleanup` removes closed features' state from the store on the maintainer's explicit request.
+Three fork-authored skills ship with the set: `i-want` is the entry skill, `agent-docs` is Agent Docs' single definition (the mechanics every skill that touches tracked work state invokes instead of carrying its own), and `cleanup` removes closed features' state from Agent Docs on the maintainer's explicit request.
 
 Each skill folder holds its SKILL.md plus its reference files, scripts, and agent metadata. Skill descriptions live in each SKILL.md.
 
@@ -43,16 +43,16 @@ flowchart TD
         POLISH -->|"Yes"| TOSPEC
         POLISH -->|"No"| IMPL
 
-        GRILLING["grilling<br/>(with domain-modeling<br/>when a store exists)"]
+        GRILLING["grilling<br/>(with domain-modeling<br/>when Agent Docs exists)"]
         GRILLING --> SHARED
 
         DM["domain-modeling"] --> DOCS[("Glossary + ADRs<br/>(promoted to committed docs/<br/>in this repository)")]
 
         SHARED(["Shared understanding"]) --> TOSPEC
-        RESEARCH["research"] -.-> STORE
+        RESEARCH["research"] -.-> AGENTDOCS
 
         TOSPEC["/to-spec"] --> SPEC
-        SPEC[("Work tracker: .git/agent-docs<br/>dev/<feature>/spec.md")]
+        SPEC[("Agent Docs: .git/agent-docs<br/>dev/<feature>/spec.md")]
         SPEC -->|"Single ticket scope"| IMPL
         SPEC --> TOTICKETS
 
@@ -71,9 +71,9 @@ flowchart TD
         FIX -.-> CR
 
         COMMIT -.-> CLEANUP["cleanup<br/>(explicit request only)"]
-        CLEANUP --> REMOVED[("Feature state removed from the store;<br/>glossary and ADRs persist")]
+        CLEANUP --> REMOVED[("Feature state removed from Agent Docs;<br/>glossary and ADRs persist")]
 
-        STORE[("Store: .git/agent-docs<br/>worktree of branch agent-docs<br/>shared by all linked worktrees")]
+        AGENTDOCS[("Agent Docs: .git/agent-docs<br/>worktree of branch agent-docs<br/>shared by all linked worktrees")]
     end
 
     classDef user fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -84,7 +84,7 @@ flowchart TD
 
     class START,IMPL,IMPLSPEC,TOSPEC,TOTICKETS user
     class GRILLING,DM,RESEARCH,TRIAGE,TDD,CR,FIX,IMPLSUBS,CLEANUP auto
-    class SPEC,TICKETS,DOCS,INTEG,STORE,REMOVED,COMMIT,ANSWER artifact
+    class SPEC,TICKETS,DOCS,INTEG,AGENTDOCS,REMOVED,COMMIT,ANSWER artifact
     class ROUTE,POLISH decision
     class ISSUES,SHARED situation
 ```
