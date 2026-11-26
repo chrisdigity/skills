@@ -20,3 +20,5 @@ Superseded in part by ADR 0011: cleanup's timing is no longer "once all its tick
 - ADRs 0003 through 0007 are unaffected: the managed-artifacts contract, the CLI delegation, the git policy, the skill names, and the setup/update merge stand.
 
 Amended by the zero-config rework: tracker state now lives in the work tracker store inside .git (ADR 0012), not committed docs/tasks/, and cleanup removes it from the store. The research working-file stage moved from gitignored docs/tmp/ into the store's dev/ - dev/<topic>.md before a feature claims it, dev/<feature>/research/ after - because the store branch never enters the repo's history and needs no quarantine. The stage ownership (working file, feature state, durable record) is unchanged; the timing in the first paragraph is superseded by ADR 0011.
+
+Amended 2026-11-26: the artifact the amendment above calls the work tracker store is now named Agent Docs (ADR 0012's amendment); the removal mechanics are unchanged.

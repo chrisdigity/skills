@@ -12,3 +12,5 @@ Supersedes ADR 0010 (unconfigured repos use a fallback root in the OS temp direc
 - The store layout is adr/, glossary.md, and dev/ (feature directories with spec.md, research/, and tickets/NN-slug.md; topic research at dev/<topic>.md; rejected requests as out-of-scope specs). There is no tmp/ directory: the disposable-docs quarantine existed to keep working files out of a committed docs tree, and the store branch never enters the repo's history.
 - Two checkouts of the same repo share one store, which is what linked-worktree builds coordinate through.
 - A repo whose glossary and ADRs are already promoted into committed docs/ keeps the promoted location authoritative; the store carries only working state.
+
+Amended 2026-11-26: the artifact this record calls the work tracker is now named Agent Docs, and the skill defining it is renamed agent-docs; the terms work tracker and store are retired for it. Term change only: the decision stands as written.

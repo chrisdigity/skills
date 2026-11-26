@@ -5,3 +5,5 @@ Three skill names had drifted from what the skills do: update-engineering-skills
 Consequences: consuming repos pick the new command names up through their next update, the rename map still pairs setup-agent-docs with upstream's setup-matt-pocock-skills, the writing-standard block's management comment names the new pair (version stays v2, the standard's wording is unchanged), and ADRs 0001 through 0005 keep the old names as dated records.
 
 The rule stands through the zero-config rework: the skills named here were later retired (ADR 0014), and the skills added in the same rework carry the same discipline - i-want owns routing and the writing standard, work-tracker owns the store's mechanics.
+
+Amended 2026-11-26: the skill this paragraph names work-tracker is renamed agent-docs, and the artifact it owns is named Agent Docs (ADR 0012's amendment); the naming rule stands.

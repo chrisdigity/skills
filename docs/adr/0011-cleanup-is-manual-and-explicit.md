@@ -11,3 +11,5 @@ Supersedes the timing in ADR 0008 ("removed ... once all its tickets resolve"); 
 - implement and implement-spec end at the commit or the PR, with no cleanup step.
 - Work-tracker state outlives the build by design: a feature directory survives until the maintainer's explicit request, however many sessions pass in between.
 - The finish condition is a judgment call, so nothing in the work tracker records it: no status line, no marker, no skill inference.
+
+Amended 2026-11-26: the artifact this record calls the work tracker is now named Agent Docs (ADR 0012's amendment); the timing decision stands.
