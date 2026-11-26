@@ -1,6 +1,6 @@
 ---
 name: i-want
-description: "The entry skill: start a prompt with /i-want and the request in plain English; it routes to the single best skill or answers directly, and applies the writing standard for the whole session."
+description: "The entry skill: start a prompt with /i-want and the request in plain English; it routes to the single best skill or answers directly, and applies the writing standard for the whole session. When context has been compacted since the last invocation, have the user re-invoke /i-want before continuing work."
 disable-model-invocation: true
 ---
 
@@ -49,4 +49,4 @@ A subagent never sees this skill. Include the writing standard in every dispatch
 
 ## After compaction
 
-Compaction drops this skill from context, writing standard included. When it has happened mid-session, say so and ask the user to re-invoke /i-want before continuing.
+Compaction drops this skill's loaded content from context, writing standard included. The standing re-invoke instruction lives in this skill's description, which the harness keeps in context across compaction, unlike loaded skill content. When compaction has happened mid-session, say so and ask the user to re-invoke /i-want before continuing.
