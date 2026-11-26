@@ -16,3 +16,5 @@ Supersedes ADRs 0003, 0004, 0005, 0007, and 0009, which keep their original word
 - ask-skills stays untouched until i-want proves itself in use; its references to the retired skills are knowingly stale during the transition.
 
 Amended 2026-11-26: the artifact this record names the work tracker or the store is now named Agent Docs (ADR 0012's amendment); skill references read agent-docs.
+
+Amended 2026-11-26: ask-skills is retired; i-want is the proven entry point, so the manual step-through variant has no role left.

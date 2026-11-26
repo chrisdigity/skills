@@ -14,12 +14,12 @@ npx skills@latest add chrisdigity/skills
 
 ## Skills
 
-27 skills: an entry skill that routes, specialists that do the work, and a store reference. Start a prompt with `/i-want` and the request in plain English; it applies the writing standard for the session and loads the one skill that matches the request.
+26 skills: an entry skill that routes, specialists that do the work, and a store reference. Start a prompt with `/i-want` and the request in plain English; it applies the writing standard for the session and loads the one skill that matches the request.
 
-- Engineering: ask-skills, cleanup, code-review, codebase-design, diagnosing-bugs, domain-modeling, implement, implement-spec, improve-codebase-architecture, i-want, pr, prototype, research, retro, tdd, to-spec, to-tickets, triage, wayfinder, wizard, work-tracker
+- Engineering: cleanup, code-review, codebase-design, diagnosing-bugs, domain-modeling, implement, implement-spec, improve-codebase-architecture, i-want, pr, prototype, research, retro, tdd, to-spec, to-tickets, triage, wayfinder, wizard, work-tracker
 - Productivity: grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents
 
-Three fork-authored skills ship with the set: `i-want` is the entry skill, `work-tracker` is the work tracker store's single definition (the mechanics every store-using skill invokes instead of carrying its own), and `cleanup` removes closed features' state from the store on the maintainer's explicit request. `ask-skills` is the manual step-through variant, kept until `i-want` proves itself.
+Three fork-authored skills ship with the set: `i-want` is the entry skill, `work-tracker` is the work tracker store's single definition (the mechanics every store-using skill invokes instead of carrying its own), and `cleanup` removes closed features' state from the store on the maintainer's explicit request.
 
 Each skill folder holds its SKILL.md plus its reference files, scripts, and agent metadata. Skill descriptions live in each SKILL.md.
 
