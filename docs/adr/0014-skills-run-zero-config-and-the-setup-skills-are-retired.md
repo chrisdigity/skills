@@ -10,6 +10,7 @@ Supersedes ADRs 0003, 0004, 0005, 0007, and 0009, which keep their original word
 
 ## Consequences
 
+- Re-checked on 2026-11-26 for genuine redundancy among the surviving ADRs (0006, 0008, 0011, 0012, 0013, and this one): none found. Each decides one thing - 0006 naming, 0008 what removes state, 0011 when cleanup runs, 0012 the store's location, 0013 the standard's delivery, this ADR the roster - and the near pairs already record their boundaries: 0011 supersedes only 0008's timing, and this ADR cites 0012 and 0013 as premises rather than re-deciding them.
 - Consuming repos install the skill set and start working; there is no after-install command and no after-import handoff.
 - A repo whose glossary and ADRs are promoted keeps the promoted location authoritative, and the store carries only working state; the agent promotes at its discretion, and the promoted copy wins from then on.
 - ask-skills stays untouched until i-want proves itself in use; its references to the retired skills are knowingly stale during the transition.
