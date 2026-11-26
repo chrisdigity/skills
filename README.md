@@ -6,75 +6,9 @@ Derived from [mattpocock/skills](https://github.com/mattpocock/skills); last rev
 
 ## How it works
 
-Start every prompt with `/i-want` and the request in plain English. It applies the writing standard for the whole session, routes to the one skill that matches, and answers directly when no specialist is needed. The canvas below is the whole flow, idea to committed work.
+Start every prompt with `/i-want` and the request in plain English. It applies the writing standard for the whole session, routes to the one skill that matches, and answers directly when no specialist is needed. The routing table in `skills/i-want/SKILL.md` is the flow, kept current by the same review that keeps the skills themselves honest.
 
-```mermaid
-flowchart TD
-    subgraph WORKFLOW["Engineering Skills Workflow"]
-        START(["/i-want + request in plain English"])
-        START --> ROUTE{"i-want routes"}
-
-        ROUTE -->|"Small request"| ANSWER(["Answered directly"])
-        ROUTE -->|"Shaping work"| GRILLING
-        ROUTE -->|"Raw issue"| TRIAGE
-        ROUTE -->|"Open question"| RESEARCH
-        ROUTE -->|"Huge, foggy effort"| WAYFINDER
-
-        TRIAGE["triage<br/>(reads your existing issue tracker)"] --> POLISH{"Needs fleshing out?"}
-        POLISH -->|"Yes"| GRILLING
-        POLISH -->|"No"| IMPL
-
-        GRILLING["grilling"] -->|"glossary + ADRs"| AGENTDOCS
-        GRILLING --> SHARED
-        SHARED(["Shared understanding"]) --> TOSPEC
-
-        WAYFINDER["/wayfinder"] --> MAP[("Map: dev/effort/map.md<br/>decisions so far + tickets")]
-        MAP -->|"Open questions"| RESEARCH
-        RESEARCH["research"] -->|"findings"| AGENTDOCS
-        RESEARCH -.->|"feeds decisions"| MAP
-        RESEARCH -->|"raises questions"| GRILLING
-        MAP -.->|"decisions"| TOSPEC
-        MAP -.->|"task tickets"| IMPL
-
-        TOSPEC["/to-spec"] --> SPEC
-        SPEC[("Agent Docs: .git/agent-docs<br/>dev/feature/spec.md")]
-        SPEC -->|"Single ticket scope"| IMPL
-        SPEC --> TOTICKETS
-
-        TOTICKETS["/to-tickets"] --> TICKETS[("dev/feature/tickets/")]
-        TICKETS --> IMPL
-        TICKETS --> IMPLSPEC
-
-        IMPL["/implement"] --> TDD
-        IMPLSPEC["/implement-spec<br/>(subagents)"] --> IMPLSUBS["implement + tdd<br/>(per ticket)"]
-        IMPLSUBS --> INTEG[("Integration branch<br/>merges resolved tickets")]
-        INTEG --> CR
-
-        TDD["tdd<br/>(agreed seams)"] --> CR
-        CR["code-review<br/>(Standards axis + Spec axis)"] --> COMMIT(["Commit to current branch"])
-        CR -.-> FIX(["Fix findings"])
-        FIX -.-> CR
-
-        COMMIT -.-> CLEANUP["/cleanup"]
-        CLEANUP --> REMOVED[("Feature state removed from Agent Docs;<br/>glossary and ADRs persist")]
-
-        AGENTDOCS[("Agent Docs: .git/agent-docs<br/>worktree of branch agent-docs<br/>shared by all linked worktrees")]
-    end
-
-    classDef user fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
-    classDef auto fill:#fef9c3,stroke:#a16207,color:#713f12
-    classDef artifact fill:#dcfce7,stroke:#15803d,color:#14532d
-    classDef decision fill:#f3e8ff,stroke:#7e22ce,color:#581c87
-    classDef situation fill:#f1f5f9,stroke:#64748b,color:#0f172a
-
-    class START,IMPL,IMPLSPEC,TOSPEC,TOTICKETS,CLEANUP,WAYFINDER user
-    class GRILLING,RESEARCH,TRIAGE,TDD,CR,FIX,IMPLSUBS auto
-    class SPEC,TICKETS,MAP,INTEG,AGENTDOCS,REMOVED,COMMIT,ANSWER artifact
-    class ROUTE,POLISH decision
-    class SHARED situation
-```
-
-The mechanics the diagram leans on:
+The mechanics underneath:
 
 - Agent Docs hold all work state: feature specs at `dev/<feature>/spec.md`, tickets at `dev/<feature>/tickets/NN-slug.md`, research findings, and the glossary and ADRs while they live uncommitted. Nothing work-related lands in the repo tree, and Agent Docs survives `git clean` because it lives inside `.git`.
 - Specs and tickets carry status lines (`ready-for-agent`, `claimed`, `resolved`) instead of configured labels; blocked work declares its blocking edges.
