@@ -33,6 +33,7 @@ Match the user's request to at most one skill below and load it. If no row match
 | Re-explain the previous message in plain English | `/wait-what` |
 | Run a session retrospective to improve agent docs/checks | `/retro` |
 | Remove a closed feature's Agent Docs | `/cleanup` |
+| Hand off to a fresh session or another agent | `/handoff` |
 
 ## 2. Apply precedence
 
