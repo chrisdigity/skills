@@ -14,26 +14,26 @@ Match the user's request to at most one skill below and load it. If no row match
 
 | User intent | Skill |
 | :--- | :--- |
+| Remove a closed feature's Agent Docs | `/cleanup` |
+| Review a branch or PR diff against standards and spec | `/code-review` |
+| Investigate a hard, intermittent, or reproducing bug | `/diagnosing-bugs` |
 | Sharpen a plan, idea, or design through relentless questioning | `/grilling` |
-| Huge, foggy greenfield effort too big for one session | `/wayfinder` |
-| Turn a settled design thread into a feature spec | `/to-spec` |
-| Split a feature spec into dependency-ordered tickets | `/to-tickets` |
+| Hand off to a fresh session or another agent | `/handoff` |
 | Build a single ticket or small scoped change | `/implement` |
 | Build an entire multi-ticket feature spec in parallel | `/implement-spec` |
-| Investigate a hard, intermittent, or reproducing bug | `/diagnosing-bugs` |
-| Triage incoming raw bug reports or external requests | `/triage` |
-| Review a branch or PR diff against standards and spec | `/code-review` |
-| Write a pull request description | `/pr` |
 | Survey codebase for architectural deepening opportunities | `/improve-codebase-architecture` |
+| Write a pull request description | `/pr` |
 | Build a throwaway prototype to answer a design question | `/prototype` |
 | Delegate primary-source research to a background agent | `/research` |
-| Draft a questionnaire to gather missing info from someone | `/to-questionnaire` |
-| Generate an interactive script for manual human setup steps | `/wizard` |
-| Re-explain the previous message in plain English | `/wait-what` |
-| Learn a skill or concept in this workspace | `/teach` |
 | Run a session retrospective to improve agent docs/checks | `/retro` |
-| Remove a closed feature's Agent Docs | `/cleanup` |
-| Hand off to a fresh session or another agent | `/handoff` |
+| Learn a skill or concept in this workspace | `/teach` |
+| Draft a questionnaire to gather missing info from someone | `/to-questionnaire` |
+| Turn a settled design thread into a feature spec | `/to-spec` |
+| Split a feature spec into dependency-ordered tickets | `/to-tickets` |
+| Triage incoming raw bug reports or external requests | `/triage` |
+| Re-explain the previous message in plain English | `/wait-what` |
+| Huge, foggy greenfield effort too big for one session | `/wayfinder` |
+| Generate an interactive script for manual human setup steps | `/wizard` |
 | Write or edit a skill or steering file | `/writing-for-agents` |
 
 ## 2. Apply precedence
