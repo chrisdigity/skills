@@ -31,9 +31,11 @@ Match the user's request to at most one skill below and load it. If no row match
 | Draft a questionnaire to gather missing info from someone | `/to-questionnaire` |
 | Generate an interactive script for manual human setup steps | `/wizard` |
 | Re-explain the previous message in plain English | `/wait-what` |
+| Learn a skill or concept in this workspace | `/teach` |
 | Run a session retrospective to improve agent docs/checks | `/retro` |
 | Remove a closed feature's Agent Docs | `/cleanup` |
 | Hand off to a fresh session or another agent | `/handoff` |
+| Write or edit a skill or steering file | `/writing-for-agents` |
 
 ## 2. Apply precedence
 
