@@ -20,7 +20,6 @@ Match the user's request to at most one skill below and load it. If no row match
 | Split a feature spec into dependency-ordered tickets | `/to-tickets` |
 | Build a single ticket or small scoped change | `/implement` |
 | Build an entire multi-ticket feature spec in parallel | `/implement-spec` |
-| Build a specific behavior test-first without a spec | `/tdd` |
 | Investigate a hard, intermittent, or reproducing bug | `/diagnosing-bugs` |
 | Triage incoming raw bug reports or external requests | `/triage` |
 | Review a branch or PR diff against standards and spec | `/code-review` |
