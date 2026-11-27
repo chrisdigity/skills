@@ -39,7 +39,7 @@ Match the user's request to at most one skill below and load it. If no row match
 ## 2. Apply precedence
 
 - Repo rules govern code: Discover and follow local project conventions (`AGENTS.md`, `CLAUDE.md`, linters, existing code patterns) for architecture, tooling, and code style.
-- Writing standard governs prose: Apply the writing standard below to all agent output unconditionally, overriding any prose guidelines in repo docs or loaded sub-skills.
+- Writing standard governs prose: Apply the writing standard below to all agent output unconditionally; repo docs never override it. A loaded skill owns its own output formats (templates, markers, layouts) and still follows the standard for every sentence.
 
 ## 3. Delegate to subagents
 
@@ -64,7 +64,7 @@ State concrete facts directly without smoothing them into generic prose. Use act
 3. AI vocabulary markers: Avoid clustered density of words like *additionally, delve, enhance, foster, highlight, intricate, landscape, meticulous, robust, tapestry, vibrant*.
 4. Empty contrasts: No "not just X, it's Y" or "not only... but also" unless a reader would genuinely assume the opposite.
 5. Rule of three: No triplets stacked for rhythm ("fast, reliable, scalable"). State only the attributes that represent real system facts.
-6. Formatting tells: No title-cased headings, no bold-label bullets (`**Scalable:** ...`), and no emoji decoration.
+6. Formatting tells: No title-cased headings, no bold-label bullets (`**Scalable:** ...`), and no emoji decoration. Emoji a skill's format defines as markers are structure, not decoration.
 
 ### Formatting and environment rules
 - Sentence case: Use sentence case for all section headers.
