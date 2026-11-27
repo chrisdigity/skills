@@ -1,0 +1,60 @@
+{
+  "name": "agent-docs-view",
+  "publisher": "Chrisdigity",
+  "displayName": "Agent Docs",
+  "description": "Dedicated sidebar view for .git/agent-docs worktrees",
+  "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chrisdigity/skills.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "scripts": {
+    "install": "npx @vscode/vsce package -o package.vsix && code --install-extension package.vsix && rm package.vsix"
+  },
+  "main": "./src/index.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agent-docs-sidebar",
+          "title": "Agent Docs",
+          "icon": "$(notebook)"
+        }
+      ]
+    },
+    "views": {
+      "agent-docs-sidebar": [
+        {
+          "id": "agentDocsExplorer",
+          "name": "Agent Docs",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "agentDocsExplorer",
+        "contents": "No Agent Docs worktree found in this repository (`.git/agent-docs`).\n\nStart a prompt with `/i-want` to initialize specs, tickets, or research."
+      }
+    ],
+    "commands": [
+      {
+        "command": "agentDocs.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentDocs.refresh",
+          "when": "view == agentDocsExplorer",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}
