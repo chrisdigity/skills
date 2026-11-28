@@ -1,7 +1,6 @@
 ---
 name: retro
 description: "Conduct a retrospective on a coding session."
-disable-model-invocation: true
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs. The environment is the skill set itself: the skills' folders, the i-want router that routes by their descriptions and carries the writing standard inline, and the repo's own guardrails. An improvement lands in a skill, in the router, or in a check the repo runs; repo artifacts follow the repo's own standards (see Precedence below).

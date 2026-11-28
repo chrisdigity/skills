@@ -1,7 +1,6 @@
 ---
 name: to-tickets
 description: "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets published to Agent Docs, each declaring its blocking edges and a Status line."
-disable-model-invocation: true
 ---
 
 # To tickets

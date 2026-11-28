@@ -1,7 +1,6 @@
 ---
 name: implement-serial
 description: "Implement the result of /to-spec and /to-tickets in code, one ticket at a time."
-disable-model-invocation: true
 ---
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.

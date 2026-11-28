@@ -1,7 +1,6 @@
 ---
 name: triage
 description: "Work through incoming issues from the issue sources the prompt designates: evaluate each against the codebase and Agent Docs' prior rejections, and sort it into work or a recorded rejection. Use this when the user wants to triage issues."
-disable-model-invocation: true
 ---
 
 # Triage
