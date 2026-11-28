@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Serial"
+  short_description: "Implement the result of /to-spec and /to-tickets in code, one ticket at a time."
+policy:
+  allow_implicit_invocation: false

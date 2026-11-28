@@ -32,7 +32,7 @@ Upstream `mattpocock/skills` assumes you own the repository and can commit speci
 
 ## Available skills
 
-- Engineering: `agent-docs`, `cleanup`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `implement-spec`, `improve-codebase-architecture`, `i-want`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
+- Engineering: `agent-docs`, `cleanup`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `implement-serial`, `implement-spec`, `improve-codebase-architecture`, `i-want`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
 - Productivity: `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `writing-for-agents`
 
 You can invoke any skill directly (like `/code-review` or `/tdd`), though starting with `/i-want` is recommended. Individual skills only carry task instructions, whereas `/i-want` acts as the session wrapper that loads the plain-ASCII writing standard, propagates it to spawned subagents, and notes mid-session context compaction.

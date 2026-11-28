@@ -20,6 +20,7 @@ Match the user's request to at most one skill below and load it. If no row match
 | Sharpen a plan, idea, or design through relentless questioning | `/grilling` |
 | Hand off to a fresh session or another agent | `/handoff` |
 | Build a single ticket or small scoped change | `/implement` |
+| Build an entire multi-ticket feature spec one ticket at a time | `/implement-serial` |
 | Build an entire multi-ticket feature spec in parallel | `/implement-spec` |
 | Survey codebase for architectural deepening opportunities | `/improve-codebase-architecture` |
 | Write a pull request description | `/pr` |
