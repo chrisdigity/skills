@@ -1,13 +1,15 @@
 ---
 name: wayfinder
-description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets in Agent Docs, and resolve them one at a time until the way to the destination is clear.
+description: Plan a huge chunk of work (more than one agent session can hold) as a map of decision tickets in Agent Docs, and resolve them one at a time until the way to the destination is clear.
 ---
 
-A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** in Agent Docs, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
+A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **map** in Agent Docs, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation; the map is written at `dev/<effort>/map.md` in Agent Docs and its tickets at `dev/<effort>/tickets/NN-slug.md`, never into the repo's tree. If Agent Docs is unavailable, follow its degradation guidance: the map stays in-session, stated to the user.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation; get or create the effort's inner branch through it at session start. The effort is the work item: one inner branch carries the whole map, and every session working the effort reuses that branch. Write the map at `dev/<effort>/map.md` and its tickets at `dev/<effort>/tickets/NN-slug.md` in Agent Docs, committing every change on that branch as the agent-docs skill defines.
+
+If Agent Docs is unavailable, follow its degradation guidance: the map stays in-session, stated to the user.
 
 ## Plan, don't do
 
@@ -19,7 +21,7 @@ Every map and ticket has a **name**: its title. In everything the human reads (n
 
 ## The Map
 
-The map is a single file at `dev/<effort>/map.md`, the effort's canonical artifact. Its tickets are the files under `dev/<effort>/tickets/`, one ticket per question.
+The map is a single file at `dev/<effort>/map.md` in Agent Docs, the effort's canonical artifact in its inner branch. Its tickets are the files under `dev/<effort>/tickets/`, one ticket per question.
 
 The map is an **index**, not a container of detail. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
@@ -113,9 +115,9 @@ User invokes with a loose idea.
 
 1. **Name the destination.** Call the Skill tool with "grilling" to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
-3. **Create the map** at `dev/<effort>/map.md`: Destination and Notes filled in, Decisions so far empty, the fog sketched into **Not yet specified**. Commit Agent Docs.
-4. **Create the tickets you can specify now** under `dev/<effort>/tickets/`, numbered in dependency order with each one's **Blocked by** written at creation: you name the files, so the edges need no second pass. Everything you can't yet specify stays in the fog: the **Not yet specified** section. Commit Agent Docs.
-5. **Fire the research subagents.** For each `research` ticket, spin up a subagent with a fresh context window that calls the Skill tool with "research" to resolve it in parallel, writing its findings to `dev/<effort>/research/<ticket-slug>.md` (one file per ticket, so parallel subagents never share one) - the path the ticket's context pointer names.
+3. **Create the map** at `dev/<effort>/map.md`: Destination and Notes filled in, Decisions so far empty, the fog sketched into **Not yet specified**. Commit the map in the effort's branch.
+4. **Create the tickets you can specify now** under `dev/<effort>/tickets/`, numbered in dependency order with each one's **Blocked by** written at creation: you name the files, so the edges need no second pass. Everything you can't yet specify stays in the fog: the **Not yet specified** section. Commit the tickets in the effort's branch.
+5. **Fire the research subagents.** For each `research` ticket, spin up a subagent with a fresh context window that calls the Skill tool with "research" to resolve it in parallel, writing its findings to `dev/<effort>/research/<ticket-slug>.md` (one file per ticket, so parallel subagents never share one) in the effort's branch - the path the ticket's context pointer names.
 6. Stop: charting is one session's work; it hand-resolves nothing.
 
 ### Work through the map
@@ -123,9 +125,9 @@ User invokes with a loose idea.
 User invokes with the effort (the map's path or name). A ticket is **optional**: without one, you pick the next decision, not the user.
 
 1. Load the **map**: the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: set its Status line to `claimed` and commit Agent Docs, **first**, before any work, so concurrent sessions skip it.
+2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: set its Status line to `claimed` and commit in the effort's branch, **first**, before any work, so the claim is recorded on the effort's branch for the next session.
 3. Resolve it as the type its **Type** line names (see [Ticket types](#ticket-types)). Read the Type line, not just the body: the body never states the type. **Zoom as needed**: read any related or resolved ticket file on demand; call the Skill tool for whichever skills the `## Notes` section names. If in doubt, call the Skill tool with "grilling".
-4. Record the resolution: append the answer to the ticket file under `## Resolution`, set its Status line to `resolved`, append a gist with a link to the map's Decisions so far, and commit Agent Docs.
+4. Record the resolution: append the answer to the ticket file under `## Resolution`, set its Status line to `resolved`, append a gist with a link to the map's Decisions so far, and commit in the effort's branch.
 5. Add newly-surfaced tickets (numbered in dependency order, edges written at creation); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, resolve it out of scope rather than on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 
-The user may run unblocked tickets in parallel, so expect other sessions to be editing Agent Docs concurrently.
+One session works an effort at a time: the effort's single branch is the coordination point, and each claim or resolution lands where the next session reads it. Sessions on different efforts never share state; the user orchestrates the order.

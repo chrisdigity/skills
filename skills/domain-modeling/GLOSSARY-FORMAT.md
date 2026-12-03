@@ -1,6 +1,6 @@
 # Glossary format
 
-The glossary is `glossary.md` in Agent Docs; once promoted it is `docs/glossary.md` in the repo, and the promoted copy is authoritative. The domain-modeling skill owns where the file lives and when it is promoted.
+The glossary is `glossary.md` in Agent Docs, its sole working location. The domain-modeling skill owns where the file lives.
 
 ## Structure
 
@@ -30,3 +30,9 @@ _Avoid_: Client, buyer, account
 - **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
 - **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
 - **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
+
+## Duplicate and differing terms
+
+When a term already exists with an identical definition, deduplicate silently: keep one entry and add no duplicate.
+
+When a term exists with a different definition, flag both definitions for maintainer review. Do not silently overwrite either one or pick a winner.

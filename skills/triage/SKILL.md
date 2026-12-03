@@ -1,11 +1,11 @@
 ---
 name: triage
-description: "Work through incoming issues from the issue sources the prompt designates: evaluate each against the codebase and Agent Docs' prior rejections, and sort it into work or a recorded rejection. Use this when the user wants to triage issues."
+description: "Work through incoming issues from the issue sources the prompt designates: evaluate each against the codebase and sort it into work or a declined request. Use this when the user wants to triage issues."
 ---
 
 # Triage
 
-External intake: read the issue sources the prompt designates - GitHub Issues, another hosted tracker, or a local issue store the user already keeps; several sources allowed - evaluate what arrives, and sort each issue into work or a recorded rejection. There is no setup step: the sources come from the prompt, never from configuration.
+External intake: read the issue sources the prompt designates - GitHub Issues, another hosted tracker, or a local issue store the user already keeps; several sources allowed - evaluate what arrives, and sort each issue into work or a declined request. There is no setup step: the sources come from the prompt, never from configuration.
 
 Two things triage never does: it never creates an issue store, and it never creates issues unless the user explicitly asks, with the details supplied by the user. When the user does ask for an issue to be created, file it into the repo they designate: in a fork, `gh` can default to the upstream parent, so check the target with `gh repo view --json nameWithOwner` before the first create and confirm with the user when it is not their repo. Any write to a source - comment, label, state change, close - happens only when the user asks for it, and anything triage posts starts with:
 
@@ -15,13 +15,12 @@ Two things triage never does: it never creates an issue store, and it never crea
 
 If no source is designated, say so and ask which to read before evaluating anything.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation. Agent Docs holds triage's outcomes:
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, and degradation, and write through the inner repo's checkout on the work item's branch. Agent Docs holds triage's outcomes:
 
-- A rejected request is a feature spec with `Status: out-of-scope` at `dev/<feature>/spec.md`, kept for dedup; cleanup never removes one.
 - An issue that needs fleshing out becomes a feature spec at `dev/<feature>/spec.md`, ready for tickets.
 - An issue addressable as-is is handled in conversation and stored nowhere.
 
-The source's own states and labels are read as they are; triage applies no label vocabulary of its own. The record of an outcome is the Status lines in Agent Docs, the same convention the other skills use: accepted work is a spec ready for tickets, a rejection is a spec with `Status: out-of-scope`.
+The source's own states and labels are read as they are; triage applies no label vocabulary of its own. The record of an outcome is the Status lines in Agent Docs, the same convention the other skills use: accepted work is a spec ready for tickets.
 
 ## Process
 
@@ -35,8 +34,7 @@ Gather context: the full body and comments, author and dates; for a pull request
 
 Run two checks:
 
-- Redundancy: search for an existing implementation of the requested behavior by domain concept, not just the request's wording. If it already exists, report where it lives: already built is not a rejection, and it is never recorded as out-of-scope.
-- Prior rejection: read Agent Docs' out-of-scope specs before evaluating the request, and surface any that resembles it - matching by concept, not keyword: "night theme" matches a spec rejecting dark mode. If one matches, present the prior reason and ask whether it still holds before re-arguing the idea.
+- Redundancy: search for an existing implementation of the requested behavior by domain concept, not just the request's wording. If it already exists, report where it lives: already built is not a rejection.
 
 Verify the claim where it can be verified: for a bug, reproduce it from the reporter's steps; for a pull request, confirm the diff does what it claims. Report what happened: confirmed (with the code path), failed, or not enough detail to tell.
 
@@ -48,8 +46,8 @@ If the request needs fleshing out before it can be judged, call the Skill tool w
 
 ### 4. Record the outcome
 
-- Rejected: write a feature spec at `dev/<feature>/spec.md` with `Status: out-of-scope` as the first line: the problem as the requester asked for it, and the reason it is declined. Follow the spec template in the to-spec skill (read that skill's SKILL.md for the template; the agent-docs skill's layout section shows where the file goes). If an out-of-scope spec for the same concept already exists, record this request against it instead of writing a new spec. Commit Agent Docs.
-- Accepted: write the feature spec the same way, with the template's default Status, or recommend /to-spec if the conversation has already done the synthesis work. Commit Agent Docs. Recommend /to-tickets when the spec implies more than one slice.
+- Declined: write nothing to Agent Docs. State in conversation that the request is declined and why. Nothing is recorded, so a later request for the same idea is argued fresh.
+- Accepted: write the feature spec the same way, with the template's default Status, or recommend /to-spec if the conversation has already done the synthesis work. Commit it on the work item's branch. Recommend /to-tickets when the spec implies more than one slice.
 - Addressable as-is: handle it in conversation and store nothing.
 
 Closing the issue in the source, commenting on it, or labeling it happens only when the user asks. Never close or modify an issue unprompted.

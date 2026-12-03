@@ -29,6 +29,20 @@ Finding _facts_ is your job, never the user's. When a frontier question needs a 
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
 
+## Session start
+
+Before the first round, set up the design session. With a working directory, call the Skill tool with "agent-docs" for Agent Docs' location and mechanics: get or create this session's inner branch - a session already working a work item, such as a wayfinder effort, reuses that item's branch. Switch the checkout to that branch, so every docs write this session makes lands there.
+
+Still at session start, call the Skill tool with "domain-modeling" to read the existing `glossary.md` and `adr/` from the inner repo's checkout. Do this before the interview so the design starts from the current domain model.
+
+With no working directory, or where Agent Docs cannot exist, skip both steps and degrade to in-session behavior: nothing is written anywhere, and the shared understanding lives in this conversation alone. Say so to the user.
+
 ## Capturing the domain
 
-Decisions made during the interview often deserve recording. With a working directory, call the Skill tool with "domain-modeling" and let it keep the glossary and ADRs current as terms resolve and decisions land; it resolves Agent Docs through the agent-docs skill, so where Agent Docs cannot exist it degrades to in-session. With no working directory, skip it: nothing is written anywhere, and the shared understanding lives in this conversation alone.
+Decisions made during the interview often deserve recording. Keep the domain-modeling skill at work as terms resolve and decisions land; it writes each glossary term and ADR inline as it crystallises. Where Agent Docs is unavailable, follow its degradation and keep everything in-session.
+
+## At shared understanding
+
+Once the user confirms shared understanding, run the Skill tool with "to-spec" and then "to-tickets" in this same session. The spec and tickets become planned work on the session branch immediately. Then end the design session.
+
+Implementation normally starts in a fresh session, so a long design session's context is not spent on test-and-fix passes. Implement in this same session only when context usage is low and the implementation scope is tiny. The session branch persists through implementation: do not recreate it at handoff.

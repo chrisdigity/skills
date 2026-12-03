@@ -66,22 +66,20 @@ Each smell reads *what it is* -> *how to fix*; match it against the diff:
 
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
 
-**Two standards govern the review's output, and they are not the same standard.** The repo's standards, from step 3, govern the code under review. The skill set's **writing standard** governs how the review's prose reads, unconditionally, on top of any repo's prose rules: the repo's standards never override it, because it governs agent output style, not repo artifacts. The writing standard lives in the i-want skill installed beside this one: if the session already carries it (the user invoked /i-want), use that copy; otherwise read it from that skill's SKILL.md.
+**Two standards govern the review's output, and they are not the same standard.** The repo's standards, from step 3, govern the code under review. The skill set's **writing standard** governs how the review's prose reads, unconditionally, on top of any repo's prose rules: the repo's standards never override it, because it governs agent output style, not repo artifacts. The writing standard lives in the global `AGENTS.md`, which the harness injects into every session and subagent.
 
-Every sub-agent prompt includes the writing standard verbatim - a sub-agent never sees this skill or the session's context - so the reports come back in the same voice the aggregate is written in.
+A sub-agent never sees this skill or the session's context, but it carries the global `AGENTS.md`, so its reports come back in the same voice the aggregate is written in.
 
 **Standards sub-agent prompt** should include:
 
 - The full diff command and commit list.
 - The repo standards from step 3, each rule with its source file, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The writing standard, verbatim.
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.
-- The writing standard, verbatim.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.

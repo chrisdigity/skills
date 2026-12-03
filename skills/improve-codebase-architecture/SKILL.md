@@ -10,7 +10,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
 - Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
-- The domain language in the project's glossary gives names to good seams; the ADRs record decisions this command should not re-litigate. Both live in Agent Docs - call the Skill tool with "agent-docs" for the location - and where they have been promoted into committed docs, the promoted location is authoritative.
+- The domain language in the project's glossary gives names to good seams; the ADRs record decisions this command should not re-litigate. Call the Skill tool with "agent-docs" to read both.
 
 ## Process
 

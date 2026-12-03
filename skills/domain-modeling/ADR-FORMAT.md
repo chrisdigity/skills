@@ -1,6 +1,6 @@
 # ADR format
 
-ADRs are markdown files in Agent Docs' `adr/` directory (or the promoted `docs/adr/`, which is authoritative once promotion has happened; the domain-modeling skill owns where they live). They use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ADRs are markdown files in Agent Docs' `adr/` directory, their sole working location. They use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
 Create the `adr/` directory lazily: only when the first ADR is needed.
 
@@ -24,7 +24,13 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## Numbering
 
-Scan the authoritative `adr/` directory for the highest existing number and increment by one.
+Append the next number at the end of the sequence: scan Agent Docs' `adr/` directory for the highest existing number and add one. Never renumber existing ADRs. Existing numbers stay stable.
+
+## Similar and conflicting ADRs
+
+When a new ADR resembles an existing one, keep both. Flag them for maintainer review and write a summary of how they differ, so the maintainer can decide whether to consolidate them.
+
+When two ADRs record conflicting decisions, flag them for maintainer review. Do not silently pick one, rewrite the older decision, or merge the two.
 
 ## When to offer an ADR
 

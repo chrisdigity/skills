@@ -9,13 +9,17 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## Where the domain files live
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation. The glossary and ADRs are Agent Docs contents: `glossary.md` and `adr/` in Agent Docs, until promotion. Where promotion has already happened, the promoted copies in the repo's committed docs are authoritative and Agent Docs' copies yield to them; read and update those instead.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation. The glossary and ADRs are Agent Docs contents: `glossary.md` and `adr/`, and Agent Docs is their sole working location. No domain doc enters the outer repo's tracked tree.
+
+At the start of a design session, read the existing `glossary.md` and `adr/` before challenging or changing the model. Read those files from the inner repo's checkout, which the agent-docs skill locates.
 
 Create files lazily: only when there is something to write. The glossary is created when the first term is resolved, and `adr/` when the first ADR is needed. Where Agent Docs is unavailable, follow its degradation: everything stays in-session, stated to the user.
 
-## Promotion
+## Where writes land
 
-Agent Docs holds the glossary and ADRs while they are working state. Promote them into committed repo docs at your own discretion - no need to gate each edit on the user: judge from the repo whether it wants them (a committed `docs/` tree the maintainer curates is a yes; a foreign repo is a no), and say so when you promote. Promotion copies `glossary.md` to `docs/glossary.md` and `adr/` to `docs/adr/`, and commits them to the repo's branch - the one place domain docs enter the repo's git. From then on the promoted location is authoritative: update it there, never Agent Docs' copy.
+Write the glossary and ADRs inline on the work item's branch: write files in the inner repo's checkout and commit them with explicit `-C` targeting as the agent-docs skill defines. The checkout is on the work's inner branch, so each write lands there and stays provisional until the work is accepted.
+
+Keep writes inline: capture each term and ADR as it crystallises.
 
 ## During the session
 
