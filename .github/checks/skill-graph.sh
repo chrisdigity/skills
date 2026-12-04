@@ -22,7 +22,7 @@ done
 grep -rq 'allow_implicit_invocation: false' skills && note "stale allow_implicit_invocation: false found"
 
 # 3. The README roster equals the skill directories.
-roster=$(sed -n 's/^- \(Engineering\|Productivity\): //p' README.md | sed 's/[ `]//g' | tr ',' '\n' | sed '/^$/d' | sort)
+roster=$(sed -n 's/^[-*] \(Engineering\|Productivity\): //p' README.md | sed 's/[ `]//g' | tr ',' '\n' | sed '/^$/d' | sort)
 actual=$(find skills -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
 if [ "$roster" != "$actual" ]; then
   note "README roster differs from skill directories"

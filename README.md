@@ -12,34 +12,35 @@ npx skills@latest add chrisdigity/skills
 
 Copy `config/AGENTS.md` into your global `AGENTS.md` (for example `~/.config/opencode/AGENTS.md`): it carries the writing standard and the skill invocation gate.
 
-Invoke a skill directly by name:
+Reference a skill anywhere in a prompt:
 
 ```text
-/to-spec to turn this rough idea into a spec
-/diagnosing-bugs to find why the auth middleware drops headers on redirect
-/code-review on my uncommitted changes
-/prototype for a local SQLite cache layer
+Turn this rough idea into a spec using /to-spec
+Before I commit to this architecture, run /grilling on my plan
+The auth middleware drops headers on redirect, help me with /diagnosing-bugs
+Run a /code-review on my uncommitted changes
+Build a /prototype for a local SQLite cache layer
 ```
 
 ## Why the adaptation?
 
 Upstream `mattpocock/skills` assumes you own the repository and can commit specialized agent documentation, managed blocks, and setup configs into it. This adaptation makes the workflow portable across any codebase:
 
-* Zero repo footprint: Specs, tickets, research, glossary edits, and ADRs live in a standalone inner Git repo inside `.git`, with one inner branch per work item and one checkout always on the active work item. Nothing appears in `git status`, nothing gets wiped by `git clean`, and the inner repo's branches never appear in the outer repo.
-* No setup ritual: Skip initialization scripts and convention files. Skills discover your repo's existing lint rules, steering files, and contributing docs at runtime.
-* Uses your existing tracker: Reads GitHub Issues (or whatever tracker you specify) rather than maintaining a separate issue store.
-* One writing standard: The plain-ASCII writing standard lives in your global `AGENTS.md` (for example `~/.config/opencode/AGENTS.md`), not in any repo, so every session and subagent carries it without a wrapper skill.
+* Zero repo footprint: Specs, tickets, research, glossary edits, and ADRs live in a standalone inner Git repo inside `.git`. Nothing appears in `git status`, nothing gets wiped by `git clean`, and inner branches never appear in the outer repo.
+* No setup ritual: Skills discover your repo's existing lint rules, steering files, and contributing docs at runtime instead of relying on initialization scripts or convention files.
+* Existing issue trackers: Skills read GitHub Issues (or whichever tracker you specify) rather than maintaining a separate issue store.
+* Global writing standard: The plain-ASCII writing standard lives in your global `AGENTS.md` (for example `~/.config/opencode/AGENTS.md`), so every session and subagent carries it without a wrapper skill or repo-level config.
 
 ## Available skills
 
-- Engineering: `agent-docs`, `cleanup`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
-- Productivity: `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `writing-for-agents`
+* Engineering: `agent-docs`, `cleanup`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
+* Productivity: `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `writing-for-agents`
 
 ## Under the hood
 
-* Agent Docs: work state lives in a standalone inner repo inside `.git`, with one inner branch per work item and one checkout always on the active work item's branch. Nothing appears in `git status`, nothing gets wiped by `git clean`, and the inner repo's branches never appear in the outer repo. The `agent-docs` skill is its single definition: location, layout, work item state, closing, degradation, and transfer.
-* Closing a work item: accept promotes its glossary and ADR edits to inner `main`, then discards the branch; abandon discards the branch whole. Both run only on the maintainer's explicit request through `/cleanup`.
-* Reading Agent Docs: IDE file trees hide `.git`, but the inner repo holds ordinary files. Pass `-C` explicitly so Git never targets the outer repo. From the repo root:
+* Agent Docs: Work state lives in a standalone inner repo at `.git/agent-docs`, with one inner branch per work item and one checkout always on the active work item's branch. The `agent-docs` skill is its single definition: location, layout, work item state, closing, degradation, and transfer.
+* Closing a work item: Accepting promotes a branch's glossary and ADR edits to inner `main` and discards the branch; abandoning discards the branch whole. Both run only on your explicit request through `/cleanup`.
+* Reading Agent Docs: IDE file trees hide `.git`, but the inner repo holds ordinary files. Pass `-C` explicitly so Git targets the inner repo rather than the outer repo:
 
 ```bash
 git -C .git/agent-docs branch --list                          # inner main and each work item
@@ -56,13 +57,14 @@ git -C .git/agent-docs show <slug>:dev/<feature>/spec.md      # read a work item
 
 ## Checks
 
-A fixture script in `.github/checks/` pins the Agent Docs mechanics to observable Git behavior: it builds a throwaway outer repo with an inner Agent Docs repo in a temp directory and asserts on the result. A GitHub Actions workflow (`.github/workflows/checks.yml`) runs it on every push as the final check:
+Two fixture scripts in `.github/checks/` pin the repo's contracts. The first pins the Agent Docs mechanics to observable Git behavior: it builds a throwaway outer repo with an inner Agent Docs repo in a temp directory and asserts on the result. The second reads the skill files statically and asserts the skill graph's shape. A GitHub Actions workflow (`.github/workflows/checks.yml`) runs both on every push:
 
 ```bash
 bash .github/checks/inner-repo-mechanics.sh       # inner repo, branch and checkout isolation, accept, abandon, degradation, transfer rules
+bash .github/checks/skill-graph.sh                # skill names, openai.yaml adapters, README roster, skill references
 ```
 
-The script observes only Git and filesystem state; it never inspects skill prose.
+The mechanics fixture observes only Git and filesystem state; it never inspects skill prose. The skill-graph check inspects only the skill files: frontmatter names against directories, the per-skill adapters, the README roster against the skill directories, and every skill-to-skill reference.
 
 ## License and credits
 
