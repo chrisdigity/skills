@@ -9,15 +9,15 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## Where the domain files live
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation. The glossary and ADRs are Agent Docs contents: `glossary.md` and `adr/`, and Agent Docs is their sole working location. No domain doc enters the outer repo's tracked tree.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. The glossary and ADRs are Agent Docs contents, and Agent Docs is their sole working location. No domain doc enters the outer repo's tracked tree.
 
-At the start of a design session, read the existing `glossary.md` and `adr/` before challenging or changing the model. Read those files from the inner repo's checkout, which the agent-docs skill locates.
+At the start of a design session, read the existing glossary and ADRs before challenging or changing the model. Read them from the inner repo's checkout, which the agent-docs skill locates.
 
-Create files lazily: only when there is something to write. The glossary is created when the first term is resolved, and `adr/` when the first ADR is needed. Where Agent Docs is unavailable, follow its degradation: everything stays in-session, stated to the user.
+Create files lazily: only when there is something to write. The glossary is created when the first term is resolved, and `adr/` when the first ADR is needed. Where Agent Docs is unavailable, its degradation applies.
 
 ## Where writes land
 
-Write the glossary and ADRs inline on the work item's branch: write files in the inner repo's checkout and commit them with explicit `-C` targeting as the agent-docs skill defines. The checkout is on the work's inner branch, so each write lands there and stays provisional until the work is accepted.
+Write the glossary and ADRs inline on the work item's branch: write files in the inner repo's checkout and commit them as the agent-docs skill defines. The checkout is on the work's inner branch, so each write lands there and stays provisional until the work is accepted.
 
 Keep writes inline: capture each term and ADR as it crystallises.
 
@@ -47,10 +47,4 @@ The glossary should be totally devoid of implementation details. Do not treat th
 
 ### Offer ADRs sparingly
 
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+Only offer to create an ADR when the three tests in [ADR-FORMAT.md](./ADR-FORMAT.md)'s "When to offer an ADR" all pass; that section also lists what qualifies and what to skip. Use its format for the file itself.

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cleanup"
+  short_description: "Close or discard an Agent Docs work item"

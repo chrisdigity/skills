@@ -7,9 +7,9 @@ A loose idea has arrived, too big for one agent session, and wrapped in fog: the
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and degradation; get or create the effort's inner branch through it at session start. The effort is the work item: one inner branch carries the whole map, and every session working the effort reuses that branch. Write the map at `dev/<effort>/map.md` and its tickets at `dev/<effort>/tickets/NN-slug.md` in Agent Docs, committing every change on that branch as the agent-docs skill defines.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; get or create the effort's inner branch through it at session start. The effort is the work item: one inner branch carries the whole map, and every session working the effort reuses that branch. Write the map and its tickets in Agent Docs, committing every change on that branch as the agent-docs skill defines.
 
-If Agent Docs is unavailable, follow its degradation guidance: the map stays in-session, stated to the user.
+If Agent Docs is unavailable, its degradation applies.
 
 ## Plan, don't do
 

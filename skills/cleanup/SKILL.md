@@ -5,7 +5,7 @@ description: "Close a work item's Agent Docs state - accept its durable knowledg
 
 Finished work leaves state behind on its inner branch: the spec that proposed it, the tickets that drove it, the research that fed it, and any glossary or ADR edits made along the way. The durable record is the glossary and the ADRs; the work item's branch holds the rest. This skill closes a work item one of two ways.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, and mechanics. Every command uses explicit `-C` targeting as defined by the agent-docs skill, so nothing touches the outer repo's tracked tree.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; its targeting keeps every command off the outer repo's tracked tree.
 
 ## Accept vs abandon
 
@@ -19,22 +19,4 @@ One mode: standalone, on the maintainer's explicit request (`/cleanup`). List th
 
 Cleanup never runs automatically. The skills that build a feature end at the commit or the PR; the maintainer's explicit request is the only trigger, commonly a final commit before submitting a pull request, or a sweep once the results are accepted.
 
-For each work item the maintainer picks, ask whether to accept or abandon it, then run the matching recipe.
-
-Accept:
-
-```sh
-git -C "$agent_docs" switch main
-git -C "$agent_docs" checkout "$slug" -- glossary.md adr/
-git -C "$agent_docs" diff --cached --quiet || git -C "$agent_docs" commit -m "Promote durable knowledge from $slug"
-git -C "$agent_docs" branch -D "$slug"
-```
-
-Abandon:
-
-```sh
-git -C "$agent_docs" switch main
-git -C "$agent_docs" branch -D "$slug"
-```
-
-Use `-D` because a closed work item's disposable docs are intentionally discarded: its durable decisions already live on inner `main` when accepted, and nothing is kept when abandoned. Confirm the result: `git -C "$agent_docs" branch --list "$slug"` returns nothing.
+For each work item the maintainer picks, ask whether to accept or abandon it, then run the matching recipe as the agent-docs skill defines: accept promotes the work item's durable knowledge to inner `main` and deletes the branch; abandon deletes the branch whole. A closed work item's disposable docs are intentionally discarded: its durable decisions already live on inner `main` when accepted, and nothing is kept when abandoned. Confirm the result: `git -C "$agent_docs" branch --list "$slug"` returns nothing.

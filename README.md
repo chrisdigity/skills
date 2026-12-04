@@ -10,6 +10,8 @@ Requires Node.js 22.20+. Install from any project directory:
 npx skills@latest add chrisdigity/skills
 ```
 
+Copy `config/AGENTS.md` into your global `AGENTS.md` (for example `~/.config/opencode/AGENTS.md`): it carries the writing standard and the skill invocation gate.
+
 Invoke a skill directly by name:
 
 ```text
@@ -30,13 +32,13 @@ Upstream `mattpocock/skills` assumes you own the repository and can commit speci
 
 ## Available skills
 
-- Engineering: `agent-docs`, `cleanup`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `implement-serial`, `implement-spec`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
+- Engineering: `agent-docs`, `cleanup`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
 - Productivity: `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `writing-for-agents`
 
 ## Under the hood
 
-* Agent Docs layout: Work state lives in a standalone inner repo inside `.git`, with one inner branch per work item and one checkout always on the active work item's branch. Inner `main` holds only the durable record (`glossary.md` and `adr/`); each work item's branch adds `dev/<feature>/spec.md`, `dev/<feature>/tickets/NN-slug.md`, and research notes. A work item's glossary and ADR edits are provisional: they live on its branch and reach `main` only when the work is accepted. Specs and tickets track state via inline status lines (`ready-for-agent`, `claimed`, `resolved`) and explicit blocking edges.
-* Closing a work item: Accept promotes a work item's glossary and ADR edits to inner `main`, then discards the branch; abandon discards the branch whole. Both run only on the maintainer's explicit request through `/cleanup`.
+* Agent Docs: work state lives in a standalone inner repo inside `.git`, with one inner branch per work item and one checkout always on the active work item's branch. Nothing appears in `git status`, nothing gets wiped by `git clean`, and the inner repo's branches never appear in the outer repo. The `agent-docs` skill is its single definition: location, layout, work item state, closing, degradation, and transfer.
+* Closing a work item: accept promotes its glossary and ADR edits to inner `main`, then discards the branch; abandon discards the branch whole. Both run only on the maintainer's explicit request through `/cleanup`.
 * Reading Agent Docs: IDE file trees hide `.git`, but the inner repo holds ordinary files. Pass `-C` explicitly so Git never targets the outer repo. From the repo root:
 
 ```bash

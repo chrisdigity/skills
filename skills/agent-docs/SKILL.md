@@ -1,6 +1,6 @@
 ---
 name: agent-docs
-description: Agent Docs' definition - location, resolution, creation, layout, closing, degradation, transfer. A skill about to read or write tracked work state (feature specs, tickets, research, the glossary, ADRs) invokes this for Agent Docs' mechanics instead of carrying its own.
+description: Agent Docs' definition - location, resolution, creation, layout, work item state, closing, degradation, transfer. A skill about to read or write tracked work state (feature specs, tickets, research, the glossary, ADRs) invokes this for Agent Docs' mechanics instead of carrying its own.
 ---
 
 # Agent Docs
@@ -73,6 +73,20 @@ agent-docs/
             `-- NN-slug.md    one ticket per file, NN in dependency order
 ```
 
+## Work item state
+
+A spec or ticket's Status line names its state, and the states form a closed set:
+
+- `ready-for-agent`: published work no one has claimed.
+- `claimed`: an agent is working it. Set it before the work starts, so a concurrent session does not take the same item.
+- `resolved`: the work is done and committed.
+
+Set a Status line by writing the file in the inner repo's checkout and committing it on the work item's branch with explicit `-C` targeting, as above. One writer at a time: when implementer subagents run concurrently, the orchestrator, not the implementers, writes the statuses, because the single checkout has one index.
+
+## Domain language
+
+`main`'s glossary and ADRs are the project's domain language. Read them through this skill; use the glossary's vocabulary in what you produce, and respect the ADRs in the area you touch.
+
 ## Closing a work item
 
 A work item closes in one of two ways, both on the maintainer's explicit request. No implement flow closes a work item on its own.
@@ -93,7 +107,7 @@ git -C "$agent_docs" diff --cached --quiet || git -C "$agent_docs" commit -m "Pr
 git -C "$agent_docs" branch -D "$slug"
 ```
 
-Accept runs only after the maintainer reviews and approves the outer merge. A work item that edited neither file skips the commit.
+Accept runs only after the maintainer reviews and approves the outer merge. A work item that edited neither file skips the commit. Both recipes delete the branch with `-D`: a closed work item's docs are intentionally discarded, so nothing needs preserving.
 
 ## Degradation
 

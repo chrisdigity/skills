@@ -41,8 +41,10 @@ With no working directory, or where Agent Docs cannot exist, skip both steps and
 
 Decisions made during the interview often deserve recording. Keep the domain-modeling skill at work as terms resolve and decisions land; it writes each glossary term and ADR inline as it crystallises. Where Agent Docs is unavailable, follow its degradation and keep everything in-session.
 
+A rejection with a load-bearing reason - one a future explorer would need to avoid re-suggesting the same thing - earns an offer to record it as an ADR; skip ephemeral reasons and self-evident ones.
+
 ## At shared understanding
 
-Once the user confirms shared understanding, run the Skill tool with "to-spec" and then "to-tickets" in this same session. The spec and tickets become planned work on the session branch immediately. Then end the design session.
+Once the user confirms shared understanding, the design session ends. State what the shared understanding settled, and name the natural next step as advice the user chooses: for planned work, `/to-spec` or `/to-tickets` publish it; the user decides.
 
 Implementation normally starts in a fresh session, so a long design session's context is not spent on test-and-fix passes. Implement in this same session only when context usage is low and the implementation scope is tiny. The session branch persists through implementation: do not recreate it at handoff.

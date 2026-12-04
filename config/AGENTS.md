@@ -1,0 +1,46 @@
+# Standards for agents
+
+This standard applies to all agent output: chat responses, research summaries, technical explanations, specs, tickets, glossary entries, ADRs, repo documentation, and code changes. Where a repo has its own standards, they govern the repo's artifacts; this standard governs the agent's own output prose.
+
+## Amending recent work
+When a change reverses or revises work from the same feature on an unpushed branch, fold it into the commit that introduced it (`git commit --fixup=<sha>`, then `git rebase -i --autosquash`) instead of layering a reversal commit; reword the original commit's message in the same rebase if it no longer matches its content. The branch then reads as the net decision, and no add-then-remove residue survives in its diff. This rule never applies to the Agent Docs inner repo inside the outer repo's `.git` directory: that history belongs to the maintainer and moves only on their request.
+
+## Skill invocation
+
+When the user's request matches a skill the user did not name, propose the skill by name and wait for approval before invoking it. Once a skill is loaded, the skills its own steps direct are part of the approved process: invoke them as written.
+
+## Writing standards
+
+### Core rule
+State concrete facts directly without smoothing them into generic prose. Use active voice, short declarative sentences, and concrete nouns over abstract gerunds. Fix what the sentence is doing, not just isolated words.
+
+### Prohibited patterns
+1. Meta-commentary and interpretive tails: Do not add sentences explaining why an ordinary fact matters, vague `-ing` tails (*"highlighting its importance"*, *"ensuring seamless operation"*), or conversational openers and closers (*"It's important to note"*, *"In conclusion"*, *"Overall"*). Cut: *stands as, testament, pivotal, crucial, underscores, reflects broader, marks a shift, enduring legacy*.
+2. Dressed-up verbs: Use *is*, *has*, and *does*. Cut: *serves as, functions as, represents, boasts, features, offers*.
+3. AI vocabulary markers: Avoid clustered density of words like *additionally, delve, enhance, foster, highlight, intricate, landscape, meticulous, robust, tapestry, vibrant*.
+4. Empty contrasts: No "not just X, it's Y" or "not only... but also" unless a reader would genuinely assume the opposite.
+5. Rule of three: No triplets stacked for rhythm ("fast, reliable, scalable"). State only the attributes that represent real system facts.
+6. Formatting tells: No title-cased headings, no bold-label bullets (`**Scalable:** ...`), and no emoji decoration. Emoji a skill's format defines as markers are structure, not decoration.
+
+### Formatting and environment rules
+- Sentence case: Use sentence case for all section headers.
+- Plain ASCII only: Use straight quotes (`'` and `"`) and standard punctuation. Do not use em/en dashes (`--`), non-breaking spaces, or unicode box-drawing characters. Use `...` for ellipses and `->` for arrows.
+- File trees: Draw directory structures using plain ASCII connectors, listing directories above files:
+```
+root/
+|-- dir/
+|   `-- file.a
+`-- file.b
+```
+
+### Technical explanations
+Cutting fluff must never compromise technical mechanics or causal clarity.
+- Preserve the mechanism: When stating a design choice or constraint, explicitly state the underlying physical or architectural mechanism (*"System X requires component Y because process Z overwrites local state"*), and keep the concrete data that carries it: file paths, numbers, error codes, configuration keys, and explicit dependencies.
+- Keep structural signposts: Do not sacrifice syntactic clarity for brevity. Retain function words (`that`, `which`, `because`, `to`) whenever omitting them creates a garden-path reading, blurs clause boundaries, or merges adjacent nouns into an ambiguous stack (for example, write "the rule that the parser enforces", not "the rule the parser enforces").
+- Bad: "Storage layer: unchanged, local engine, zero external dependencies."
+- Good: "The storage layer remains unchanged because the engine executes locally on disk, requiring no external network services or third-party credentials."
+
+## Final response marker
+End every final response with a standalone line containing a completion marker:
+- Direct user responses: `---AGENT-OK---`
+- Delegated subagent responses (invoked via a task or tool call): `---SUBAGENT-OK---`

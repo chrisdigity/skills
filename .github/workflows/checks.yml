@@ -11,3 +11,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Inner repo mechanics
         run: bash .github/checks/inner-repo-mechanics.sh
+      - name: Skill graph
+        run: bash .github/checks/skill-graph.sh

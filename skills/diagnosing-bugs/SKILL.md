@@ -7,7 +7,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
-When exploring the codebase, read the project's domain glossary for a clear mental model of the relevant modules, and check ADRs in the area you're touching. Call the Skill tool with "agent-docs" to read both.
+When exploring the codebase, call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; read the glossary for a clear mental model of the relevant modules and check the ADRs in the area you're touching.
 
 ## Redact
 

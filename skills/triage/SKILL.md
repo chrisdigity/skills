@@ -15,9 +15,9 @@ Two things triage never does: it never creates an issue store, and it never crea
 
 If no source is designated, say so and ask which to read before evaluating anything.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, and degradation, and write through the inner repo's checkout on the work item's branch. Agent Docs holds triage's outcomes:
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation, and write through the inner repo's checkout on the work item's branch. Agent Docs holds triage's outcomes:
 
-- An issue that needs fleshing out becomes a feature spec at `dev/<feature>/spec.md`, ready for tickets.
+- An issue that needs fleshing out becomes a feature spec in Agent Docs, ready for tickets.
 - An issue addressable as-is is handled in conversation and stored nowhere.
 
 The source's own states and labels are read as they are; triage applies no label vocabulary of its own. The record of an outcome is the Status lines in Agent Docs, the same convention the other skills use: accepted work is a spec ready for tickets.
@@ -30,7 +30,7 @@ List the open issues in each designated source with a one-line summary each, old
 
 ### 2. Evaluate one issue
 
-Gather context: the full body and comments, author and dates; for a pull request, the diff too. Read any prior triage notes on it so resolved questions are not re-asked. Explore the codebase using the project's domain glossary vocabulary, respecting ADRs in the area.
+Gather context: the full body and comments, author and dates; for a pull request, the diff too. Read any prior triage notes on it so resolved questions are not re-asked. Explore the codebase.
 
 Run two checks:
 
