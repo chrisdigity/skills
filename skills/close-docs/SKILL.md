@@ -1,5 +1,5 @@
 ---
-name: cleanup
+name: close-docs
 description: "Close a work item's Agent Docs state - accept its durable knowledge or abandon it - on the maintainer's explicit request, never automatically."
 ---
 
@@ -15,7 +15,7 @@ Both are the maintainer's judgment. All tickets resolved is not the test: it mea
 
 ## Invocation
 
-One mode: standalone, on the maintainer's explicit request (`/cleanup`). List the inner repo's work-item branches, present the candidates oldest first with each one's spec Status line and ticket statuses as context, and wait for the user to pick before closing anything. A wayfinder effort branch carries `map.md` instead of `spec.md`; present its map's Destination and ticket statuses the same way. Nothing is closed without confirmation. Every work item is a candidate - status is context, not a filter - because an abandoned one has tickets that never resolve and still needs a path out of Agent Docs.
+One mode: standalone, on the maintainer's explicit request (`/close-docs`). List the inner repo's work-item branches, present the candidates oldest first with each one's spec Status line and ticket statuses as context, and wait for the user to pick before closing anything. A wayfinder effort branch carries `map.md` instead of `spec.md`; present its map's Destination and ticket statuses the same way. Nothing is closed without confirmation. Every work item is a candidate - status is context, not a filter - because an abandoned one has tickets that never resolve and still needs a path out of Agent Docs.
 
 Cleanup never runs automatically. The skills that build a feature end at the commit or the PR; the maintainer's explicit request is the only trigger, commonly a final commit before submitting a pull request, or a sweep once the results are accepted.
 

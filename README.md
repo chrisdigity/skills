@@ -33,13 +33,13 @@ Upstream `mattpocock/skills` assumes you own the repository and can commit speci
 
 ## Available skills
 
-* Engineering: `agent-docs`, `cleanup`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
+* Engineering: `agent-docs`, `close-docs`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`
 * Productivity: `grilling`, `handoff`, `teach`, `to-questionnaire`, `wait-what`, `writing-for-agents`
 
 ## Under the hood
 
 * Agent Docs: Work state lives in a standalone inner repo at `.git/agent-docs`, with one inner branch per work item and one checkout always on the active work item's branch. The `agent-docs` skill is its single definition: location, layout, work item state, closing, degradation, and transfer.
-* Closing a work item: Accepting promotes a branch's glossary and ADR edits to inner `main` and discards the branch; abandoning discards the branch whole. Both run only on your explicit request through `/cleanup`.
+* Closing a work item: after the outer merge lands, run `/close-docs`: accepting promotes a branch's glossary and ADR edits to inner `main` and discards the branch; abandoning discards the branch whole. Nothing closes automatically.
 * Reading Agent Docs: IDE file trees hide `.git`, but the inner repo holds ordinary files. Pass `-C` explicitly so Git targets the inner repo rather than the outer repo:
 
 ```bash
