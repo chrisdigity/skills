@@ -47,10 +47,10 @@ On top of whatever the repo documents, the Standards axis always carries the **s
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
 - **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
 
-Each smell reads *what it is* -> *how to fix*; match it against the diff:
+Each smell reads *what it is* -> *how to fix*; match it against the diff, judging every hunk in the full context of its file:
 
 - **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. -> rename it; if no honest name comes, the design's murky.
-- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. -> extract the shared shape, call it from both.
+- **Duplicated Code**: non-trivial logic with the same shape appears across hunks/files in the change, or mirrors existing logic in the file or codebase; weigh severity by block size and copy count based on how likely the copies are to need changing together. -> extract the shared shape, or call what already exists.
 - **Feature Envy**: a method that reaches into another object's data more than its own. -> move the method onto the data it envies.
 - **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). -> bundle them into one type, pass that.
 - **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type. -> give the concept its own small type.
@@ -74,7 +74,7 @@ A sub-agent never sees this skill or the session's context, but it carries the g
 
 - The full diff command and commit list.
 - The repo standards from step 3, each rule with its source file, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Read each changed file in full so every hunk is judged in file context, following a smell wherever it points outside the diff. Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Report only findings rooted in the diff; mark anything pre-existing the change merely surfaces with `pre-existing`. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
