@@ -5,8 +5,10 @@ This standard applies to all agent output: chat responses, research summaries, t
 ## Amending recent work
 When a change reverses or revises work from the same feature on an unpushed branch, fold it into the commit that introduced it (`git commit --fixup=<sha>`, then `git rebase -i --autosquash`) instead of layering a reversal commit; reword the original commit's message in the same rebase if it no longer matches its content. The branch then reads as the net decision, and no add-then-remove residue survives in its diff. This rule never applies to the Agent Docs inner repo inside the outer repo's `.git` directory: that history belongs to the maintainer and moves only on their request.
 
-## Skill invocation
+## Non-interactive git commands
+Always invoke git commands with flags and environment variables that prevent an editor from opening. Pass messages directly on the command line where supported (`git commit -m "..."`, `git tag -a <tag> -m "<message>"`, `git merge --no-edit`), and prefix any git command that can still open an editor with `GIT_EDITOR=true GIT_SEQUENCE_EDITOR=true` (such as `GIT_EDITOR=true git rebase --continue`, `GIT_EDITOR=true git rebase -i --autosquash`, or `GIT_EDITOR=true git cherry-pick --continue`) so git receives an immediate zero-exit command instead of launching VS Code or a terminal editor.
 
+## Skill invocation
 When the user's request matches a skill the user did not name, propose the skill by name and wait for approval before invoking it. Once a skill is loaded, the skills its own steps direct are part of the approved process: invoke them as written.
 
 ## Writing standards
