@@ -1,7 +1,5 @@
 # Standards for agents
 
-This standard applies to all agent output: chat responses, research summaries, technical explanations, specs, tickets, glossary entries, ADRs, repo documentation, and code changes. Where a repo has its own standards, they govern the repo's artifacts; this standard governs the agent's own output prose.
-
 ## Skill invocation
 When the user's request matches a skill the user did not name, propose the skill by name and wait for approval before invoking it. Once a skill is loaded, the skills its own steps direct are part of the approved process: invoke them as written.
 
@@ -20,6 +18,9 @@ When a change reverses or revises work from the same feature on an unpushed bran
 Always invoke git commands with flags and environment variables that prevent an editor from opening. Pass messages directly on the command line where supported (`git commit -m "..."`, `git tag -a <tag> -m "<message>"`, `git merge --no-edit`), and prefix any git command that can still open an editor with `GIT_EDITOR=true GIT_SEQUENCE_EDITOR=true` (such as `GIT_EDITOR=true git rebase --continue`, `GIT_EDITOR=true git rebase -i --autosquash`, or `GIT_EDITOR=true git cherry-pick --continue`) so git receives an immediate zero-exit command instead of launching VS Code or a terminal editor.
 
 ## Writing standards
+
+### Scope
+This writing standard applies to all agent prose: chat responses, research summaries, technical explanations, specs, tickets, glossary entries, ADRs, and repo documentation. Where a repository defines its own documentation standards, those govern repository artifacts; this standard governs the agent's own output prose.
 
 ### Core rule
 State concrete facts directly without smoothing them into generic prose. Use active voice, short declarative sentences, and concrete nouns over abstract gerunds. Fix what the sentence is doing, not just isolated words.
