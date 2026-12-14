@@ -47,7 +47,7 @@ root/
 ### Technical explanations
 Cutting fluff must never compromise technical mechanics or causal clarity.
 - Preserve the mechanism: When stating a design choice or constraint, explicitly state the underlying physical or architectural mechanism (*"System X requires component Y because process Z overwrites local state"*), and keep the concrete data that carries it: file paths, numbers, error codes, configuration keys, and explicit dependencies.
-- Keep structural signposts: Do not sacrifice syntactic clarity for brevity. Retain function words (`that`, `which`, `because`, `to`) whenever omitting them creates a garden-path reading, blurs clause boundaries, or merges adjacent nouns into an ambiguous stack (for example, write "the rule that the parser enforces", not "the rule the parser enforces").
+- Retain structural function words: Keep `that`, `which`, `because`, and `to` in clauses and parentheticals rather than dropping them for brevity or compression (write "the mechanics that further swaps need", not "the mechanics further swaps need").
 - Bad: "Storage layer: unchanged, local engine, zero external dependencies."
 - Good: "The storage layer remains unchanged because the engine executes locally on disk, requiring no external network services or third-party credentials."
 
