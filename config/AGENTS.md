@@ -10,6 +10,9 @@ Follow the Conventional Commits specification (`<type>[optional scope]: <descrip
 - Use the imperative mood and a lowercase first letter, omit any trailing period, and keep the subject line under 72 characters.
 - Explain why the change was made in the optional body rather than repeating what the diff shows.
 - Keep commits atomic by grouping related changes into focused commits rather than bundling unrelated edits.
+- Apply this specification to every commit the agent creates, including commits in the Agent Docs inner repository, even when existing commit history uses another style.
+- Do not infer a different commit message format from past commits or surrounding code style. Only an explicit written rule in the target repository's own agent instructions or contributor guidelines overrides this format.
+- Format revert commits as `revert: <original subject>` (keep the quoted subject casing as written) and include the target commit reference in the body when helpful.
 
 ### Amending recent work
 When a change reverses or revises work from the same feature on an unpushed branch, fold it into the commit that introduced it (`git commit --fixup=<sha>`, then `git rebase -i --autosquash`) instead of layering a reversal commit; reword the original commit's message in the same rebase if it no longer matches its content. The branch then reads as the net decision, and no add-then-remove residue survives in its diff. This rule never applies to the Agent Docs inner repo inside the outer repo's `.git` directory: that history belongs to the maintainer and moves only on their request.
