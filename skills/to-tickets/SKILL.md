@@ -7,7 +7,7 @@ description: "Break a plan, spec, or the current conversation into a set of trac
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. Write the tickets on the work item's branch, through the inner repo's checkout as the agent-docs skill defines. If the source is a feature spec already in Agent Docs, the tickets land in that feature's directory. If no spec names the feature, agree the feature name with the user first: tickets need a feature directory.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. Write the tickets into the work item's directory, through the inner repo's checkout as the agent-docs skill defines. If the source is a feature spec already in Agent Docs, the tickets land in that feature's directory. If no spec names the feature, agree the feature name with the user first: tickets need a feature directory.
 
 Raw issues in the issue tracker are a source like any other text: read them when the user passes a reference, and never write to the issue tracker - Agent Docs is this skill's only destination.
 
@@ -58,7 +58,7 @@ Iterate until the user approves the breakdown.
 
 ### 5. Publish the tickets to Agent Docs
 
-Write one file per ticket, named and numbered as the agent-docs skill's layout defines, from `01` in dependency order (blockers first). One ticket per file, never a single combined file. Each file uses the template below; each one's "Blocked by" lists the numbers/titles it depends on. Commit the tickets on the work item's branch, as the agent-docs skill defines.
+Write one file per ticket, named and numbered as the agent-docs skill's layout defines, from `01` in dependency order (blockers first). One ticket per file, never a single combined file. Each file uses the template below; each one's "Blocked by" lists the numbers/titles it depends on. Commit the tickets in the work item's directory, as the agent-docs skill defines.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 

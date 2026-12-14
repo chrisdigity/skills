@@ -30,11 +30,8 @@ git -C "$agent_docs" config user.email fixture@example.com
 git -C "$agent_docs" commit -q --allow-empty -m "Initialize Agent Docs"
 inner_init_commit="$(git -C "$agent_docs" rev-parse main^{commit})"
 
-# Shared assertions: the outer repo stays untouched and branches fork cleanly.
+# Shared assertion: the outer repo stays untouched.
 assert_outer_untouched() {
   [ -z "$(git -C "$outer" status --porcelain)" ] || fail "outer repo tracked tree became dirty"
   [ "$(git -C "$outer" rev-parse HEAD)" = "$outer_head" ] || fail "outer repo HEAD moved"
-}
-assert_forked_from() {
-  [ "$(git -C "$agent_docs" rev-parse "$1^{commit}")" = "$(git -C "$agent_docs" rev-parse "$2^{commit}")" ] || fail "$1 did not fork from $2"
 }

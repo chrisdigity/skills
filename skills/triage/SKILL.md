@@ -15,7 +15,7 @@ Two things triage never does: it never creates an issue store, and it never crea
 
 If no source is designated, say so and ask which to read before evaluating anything.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation, and write through the inner repo's checkout on the work item's branch. Agent Docs holds triage's outcomes:
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation, and write through the inner repo's checkout into the work item's directory. Agent Docs holds triage's outcomes:
 
 - An issue that needs fleshing out becomes a feature spec in Agent Docs, ready for tickets.
 - An issue addressable as-is is handled in conversation and stored nowhere.
@@ -47,7 +47,7 @@ If the request needs fleshing out before it can be judged, call the Skill tool w
 ### 4. Record the outcome
 
 - Declined: write nothing to Agent Docs. State in conversation that the request is declined and why. Nothing is recorded, so a later request for the same idea is argued fresh.
-- Accepted: write the feature spec the same way, with the template's default Status, or recommend /to-spec if the conversation has already done the synthesis work. Commit it on the work item's branch. Recommend /to-tickets when the spec implies more than one slice.
+- Accepted: write the feature spec the same way, with the template's default Status, or recommend /to-spec if the conversation has already done the synthesis work. Commit it in the work item's directory. Recommend /to-tickets when the spec implies more than one slice.
 - Addressable as-is: handle it in conversation and store nothing.
 
 Closing the issue in the source, commenting on it, or labeling it happens only when the user asks. Never close or modify an issue unprompted.

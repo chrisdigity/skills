@@ -17,7 +17,7 @@ Create files lazily: only when there is something to write. The glossary is crea
 
 ## Where writes land
 
-Write the glossary and ADRs inline on the work item's branch: write files in the inner repo's checkout and commit them as the agent-docs skill defines. The checkout is on the work's inner branch, so each write lands there and stays provisional until the work is accepted.
+Write the glossary and ADRs inline in the work item's directory: the effort's provisional `glossary.md` and `adr/` live beside its other docs, and each write commits there as the agent-docs skill defines, staying provisional until the work is accepted.
 
 Keep writes inline: capture each term and ADR as it crystallises.
 

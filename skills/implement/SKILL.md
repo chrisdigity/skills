@@ -7,7 +7,7 @@ description: "Implement a single ticket or all of a spec's tickets on an integra
 
 You have been provided a ticket or a spec. A spec comes with tickets that describe how to implement it.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; get or create the work item's inner branch through it at session start. Specs and tickets live in Agent Docs, never in the repo's tree.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; ensure the work item's directory exists through it at session start. Specs and tickets live in Agent Docs, never in the repo's tree.
 
 ## Scope
 
@@ -34,7 +34,7 @@ Check the working tree is clean. If it is not, ask: stash the changes, work in a
 
 Take the first frontier ticket in dependency order, then:
 
-1. Claim it: set its Status line to `claimed` in the inner repo's checkout and commit it on the work branch, as the agent-docs skill defines.
+1. Claim it: set its Status line to `claimed` in the inner repo's checkout and commit it on inner `main`, as the agent-docs skill defines.
 2. Dispatch a fresh **implementer subagent**, and wait for its report before the next ticket. Name the ticket in the dispatch and give the implementer context pointers to the spec, the tickets, the agreed seams, the fixed point, and any research notes. Don't duplicate information the pointers already carry.
 3. When the implementer reports done, resolve it: set the Status line to `resolved` the same way.
 

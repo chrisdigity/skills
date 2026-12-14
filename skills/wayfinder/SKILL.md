@@ -7,7 +7,7 @@ A loose idea has arrived, too big for one agent session, and wrapped in fog: the
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; get or create the effort's inner branch through it at session start. The effort is the work item: one inner branch carries the whole map, and every session working the effort reuses that branch. Write the map and its tickets in Agent Docs, committing every change on that branch as the agent-docs skill defines.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; ensure the effort's directory exists through it at session start. The effort is the work item: one directory carries the whole map, and every session working the effort works in it. Write the map and its decision tickets in Agent Docs, committing every change in the effort's directory as the agent-docs skill defines.
 
 If Agent Docs is unavailable, its degradation applies.
 
@@ -21,13 +21,13 @@ Every map and ticket has a **name**: its title. In everything the human reads (n
 
 ## The Map
 
-The map is a single file at `dev/<effort>/map.md` in Agent Docs, the effort's canonical artifact in its inner branch. Its tickets are the files under `dev/<effort>/tickets/`, one ticket per question.
+The map is a single file at `dev/<effort>/map.md` in Agent Docs, the effort's canonical artifact in its directory. Its decision tickets are the files under `dev/<effort>/decisions/`, one ticket per question.
 
 The map is an **index**, not a container of detail. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
 ### The map body
 
-The whole map at low resolution, loaded once per session. Open tickets are **not** listed: they are files in the tickets directory, found by reading their Status lines.
+The whole map at low resolution, loaded once per session. Open tickets are **not** listed: they are files in the decisions directory, found by reading their Status lines.
 
 ```markdown
 ## Destination
@@ -42,7 +42,7 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 
 <!-- the index: one line per resolved ticket, enough to judge relevance, then zoom the link for the detail the ticket holds -->
 
-- [<resolved ticket title>](tickets/NN-slug.md): <one-line gist of the answer>
+- [<resolved ticket title>](decisions/NN-slug.md): <one-line gist of the answer>
 
 ## Not yet specified
 
@@ -116,7 +116,7 @@ User invokes with a loose idea.
 1. **Name the destination.** Call the Skill tool with "grilling" to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
 3. **Create the map** at `dev/<effort>/map.md`: Destination and Notes filled in, Decisions so far empty, the fog sketched into **Not yet specified**. Commit the map in the effort's branch.
-4. **Create the tickets you can specify now** under `dev/<effort>/tickets/`, numbered in dependency order with each one's **Blocked by** written at creation: you name the files, so the edges need no second pass. Everything you can't yet specify stays in the fog: the **Not yet specified** section. Commit the tickets in the effort's branch.
+4. **Create the tickets you can specify now** under `dev/<effort>/decisions/`, numbered in dependency order with each one's **Blocked by** written at creation: you name the files, so the edges need no second pass. Everything you can't yet specify stays in the fog: the **Not yet specified** section. Commit the tickets in the effort's directory.
 5. **Fire the research subagents.** For each `research` ticket, spin up a subagent with a fresh context window that calls the Skill tool with "research" to resolve it in parallel, writing its findings to `dev/<effort>/research/<ticket-slug>.md` (one file per ticket, so parallel subagents never share one) in the effort's branch - the path the ticket's context pointer names.
 6. Stop: charting is one session's work; it hand-resolves nothing.
 
@@ -130,4 +130,4 @@ User invokes with the effort (the map's path or name). A ticket is **optional**:
 4. Record the resolution: append the answer to the ticket file under `## Resolution`, set its Status line to `resolved`, append a gist with a link to the map's Decisions so far, and commit in the effort's branch.
 5. Add newly-surfaced tickets (numbered in dependency order, edges written at creation); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, resolve it out of scope rather than on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 
-One session works an effort at a time: the effort's single branch is the coordination point, and each claim or resolution lands where the next session reads it. Sessions on different efforts never share state; the user orchestrates the order.
+One session works an effort at a time: the effort's directory is the coordination point, and each claim or resolution lands where the next session reads it. Sessions on different efforts never share state; the user orchestrates the order.

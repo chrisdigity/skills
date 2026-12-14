@@ -17,71 +17,62 @@ ok "standalone inner repo at the main gitdir path with inner main"
 mkdir -p "$agent_docs/adr"
 printf '# Domain\n\n' > "$agent_docs/glossary.md"
 printf '# 0001 Seed decision\n\nA seed ADR.\n' > "$agent_docs/adr/0001-seed.md"
-git -C "$agent_docs" add -A
+git -C "$agent_docs" add adr glossary.md
 git -C "$agent_docs" commit -qm "Seed durable record"
-main_commit="$(git -C "$agent_docs" rev-parse main^{commit})"
 ok "durable record seeded on inner main"
 
-# Work items: unique plain slug forked from main, and an explicit parent fork.
+# Work items: directories under dev/, one per plain effort slug.
 slug=alpha-feature
-git -C "$agent_docs" branch "$slug" main
-assert_forked_from "$slug" main
 case "$slug" in */*) fail "slug is not plain";; esac
-git -C "$agent_docs" branch beta-feature "$slug"
-assert_forked_from beta-feature "$slug"
-ok "slug and parent branches fork from the named base"
-
-# Single checkout: switch to the slug and write work-item docs on that branch.
-git -C "$agent_docs" switch "$slug"
-[ "$(git -C "$agent_docs" symbolic-ref --short HEAD)" = "$slug" ] || fail "checkout is not on the slug branch"
-mkdir -p "$agent_docs/dev/$slug/tickets" "$agent_docs/dev/$slug/research"
+mkdir -p "$agent_docs/dev/$slug/tickets" "$agent_docs/dev/$slug/research" "$agent_docs/dev/$slug/adr"
 printf 'Status: ready-for-agent\n\n# Shiny feature\n' > "$agent_docs/dev/$slug/spec.md"
 printf 'Blocked by: none\n\n# 01 slice\n' > "$agent_docs/dev/$slug/tickets/01-slice.md"
 printf 'Finding from a primary source.\n' > "$agent_docs/dev/$slug/research/topic.md"
-git -C "$agent_docs" add -A
+printf '# 0002 Effort decision\n\nAn effort ADR.\n' > "$agent_docs/dev/$slug/adr/0002-effort.md"
+printf 'cancellation: ending an order before fulfilment\n' > "$agent_docs/dev/$slug/glossary.md"
+git -C "$agent_docs" add "dev/$slug"
 git -C "$agent_docs" commit -qm "Work-item docs"
-git -C "$agent_docs" cat-file -e "$slug:dev/$slug/spec.md" || fail "spec missing from its branch"
-git -C "$agent_docs" cat-file -e "$slug:dev/$slug/tickets/01-slice.md" || fail "ticket missing from its branch"
-if git -C "$agent_docs" cat-file -e "main:dev/$slug/spec.md" 2>/dev/null; then fail "work-item write leaked onto inner main"; fi
-ok "work-item writes land on the associated branch through the single checkout"
+for f in "dev/$slug/spec.md" "dev/$slug/tickets/01-slice.md" "dev/$slug/adr/0002-effort.md" "dev/$slug/glossary.md"; do
+  git -C "$agent_docs" cat-file -e "main:$f" || fail "$f missing from inner main"
+done
+if git -C "$agent_docs" show main:glossary.md | grep -q cancellation; then fail "provisional glossary term leaked into the durable record"; fi
+if git -C "$agent_docs" ls-tree -r --name-only main adr | grep -q 0002; then fail "provisional ADR leaked into the durable record"; fi
+[ "$(git -C "$agent_docs" symbolic-ref --short HEAD)" = main ] || fail "checkout left main"
+ok "work-item writes land in the effort directory on the single main branch"
 
-# A glossary edit on the branch stays provisional until accept.
-printf 'cancellation: ending an order before fulfilment\n' >> "$agent_docs/glossary.md"
-git -C "$agent_docs" add -A
-git -C "$agent_docs" commit -qm "Provisional glossary edit"
-if git -C "$agent_docs" show main:glossary.md | grep -q cancellation; then fail "provisional glossary edit reached main"; fi
-ok "glossary edits stay on the work branch until accept"
-
-# Explicit targeting leaves the outer repo and inner main untouched.
+# Targeted staging: another effort's uncommitted files stay out of the index.
+mkdir -p "$agent_docs/dev/beta-feature"
+printf 'Status: ready-for-agent\n\n# Beta\n' > "$agent_docs/dev/beta-feature/spec.md"
+if git -C "$agent_docs" diff --cached --name-only | grep -q beta-feature; then fail "another effort's files were staged"; fi
 assert_outer_untouched
-[ -z "$(git -C "$outer" branch --list "$slug")" ] || fail "inner branch leaked into the outer repo"
-[ "$(git -C "$agent_docs" rev-parse main^{commit})" = "$main_commit" ] || fail "inner main moved without an accept"
-ok "explicit targeting leaves the outer repo clean and inner main stable"
+ok "targeted staging leaves other efforts' files unstaged and the outer repo untouched"
 
-# Accept promotes durable knowledge, discards the rest, and deletes the branch.
-git -C "$agent_docs" switch main
-git -C "$agent_docs" checkout "$slug" -- glossary.md adr/
+# Accept promotes the effort's durable knowledge, then discards the directory.
+cp "$agent_docs/dev/$slug/adr/"*.md "$agent_docs/adr/"
+printf 'cancellation: ending an order before fulfilment\n' >> "$agent_docs/glossary.md"
+git -C "$agent_docs" add adr glossary.md
 git -C "$agent_docs" diff --cached --quiet || git -C "$agent_docs" commit -qm "Promote durable knowledge from $slug"
-git -C "$agent_docs" show main:glossary.md | grep -q cancellation || fail "accept did not promote the glossary edit"
-if git -C "$agent_docs" cat-file -e "main:dev/$slug/spec.md" 2>/dev/null; then fail "accept promoted disposable work-item state"; fi
-git -C "$agent_docs" branch -D "$slug" >/dev/null
-[ "$(git -C "$agent_docs" branch --list "$slug")" = "" ] || fail "accepted work-item branch still exists"
-ok "accept promotes durable knowledge and discards the rest"
+git -C "$agent_docs" rm -r -q "dev/$slug"
+git -C "$agent_docs" commit -qm "Close $slug"
+git -C "$agent_docs" show main:adr/0002-effort.md | grep -q "Effort decision" || fail "accept did not promote the effort ADR"
+git -C "$agent_docs" show main:glossary.md | grep -q cancellation || fail "accept did not promote the glossary term"
+[ ! -e "$agent_docs/dev/$slug" ] || fail "accepted effort directory still exists on disk"
+if git -C "$agent_docs" ls-tree -r --name-only main | grep -q "^dev/$slug/"; then fail "accepted effort directory still in main's tree"; fi
+ok "accept promotes durable knowledge and discards the directory"
 
-# Abandon discards everything: durable edits and work-item state both go.
+# Abandon discards the directory whole; the citation grep catches dangling references.
 slug2=discarded-feature
-git -C "$agent_docs" branch "$slug2" main
-git -C "$agent_docs" switch "$slug2"
 mkdir -p "$agent_docs/dev/$slug2"
-printf 'abandoned-term: a term we later dropped\n' >> "$agent_docs/glossary.md"
-printf 'Status: ready-for-agent\n\n# Discarded\n' > "$agent_docs/dev/$slug2/spec.md"
-git -C "$agent_docs" add -A
+printf 'abandoned-term: a term we later dropped\n' > "$agent_docs/dev/$slug2/glossary.md"
+git -C "$agent_docs" add "dev/$slug2"
 git -C "$agent_docs" commit -qm "Abandoned work"
-git -C "$agent_docs" switch main
-git -C "$agent_docs" branch -D "$slug2" >/dev/null
-[ "$(git -C "$agent_docs" branch --list "$slug2")" = "" ] || fail "abandoned branch still exists"
-if git -C "$agent_docs" show main:glossary.md | grep -q abandoned-term; then fail "abandoned glossary edit reached main"; fi
-ok "abandon discards the branch and leaves main untouched"
+printf 'Cites dev/discarded-feature/glossary.md.\n' > "$agent_docs/dev/beta-feature/note.md"
+if ! grep -rq "dev/$slug2" "$agent_docs/dev/beta-feature"; then fail "citation grep failed to find a dangling reference"; fi
+git -C "$agent_docs" rm -r -q "dev/$slug2"
+git -C "$agent_docs" commit -qm "Abandon $slug2"
+[ ! -e "$agent_docs/dev/$slug2" ] || fail "abandoned effort directory still exists on disk"
+if git -C "$agent_docs" show main:glossary.md | grep -q abandoned-term; then fail "abandoned glossary term reached the durable record"; fi
+ok "abandon discards the directory and the grep catches dangling references"
 
 # Degradation outside a repo: no files written.
 outside="$fixture/outside"

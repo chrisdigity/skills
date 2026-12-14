@@ -5,7 +5,7 @@ description: Agent Docs' definition - location, resolution, creation, layout, wo
 
 # Agent Docs
 
-Agent Docs is where planned work and provisional domain knowledge live: feature specs, tickets, research, glossary edits, and ADRs, held on one branch per work item until the work is accepted or abandoned. Raw intake lives in the issue tracker the prompt designates; Agent Docs holds planned work only. This skill is its single definition of location and mechanics, so skills that touch tracked work state invoke it rather than carrying prose of their own.
+Agent Docs is where planned work and provisional domain knowledge live: feature specs, tickets, research, glossary edits, and ADRs, held in one directory per work item until the work is accepted or abandoned. Raw intake lives in the issue tracker the prompt designates; Agent Docs holds planned work only. This skill is its single definition of location and mechanics, so skills that touch tracked work state invoke it rather than carrying prose of their own.
 
 ## Location and resolution
 
@@ -20,7 +20,7 @@ From the repo root, a subdirectory, or a linked worktree of the outer repo, reso
 
 ## Creation
 
-Create Agent Docs on demand, when tracked state is first needed and the directory is absent. Initialize a standalone repo with an inner `main` and give `main` a first commit so work-item branches have a fork point:
+Create Agent Docs on demand, when tracked state is first needed and the directory is absent. Initialize a standalone repo with an inner `main` and give `main` a first commit as the history's root:
 
 ```sh
 git init -q -b main "$agent_docs"
@@ -33,42 +33,39 @@ The inner repo lives inside `.git`, which Git never tracks: the outer repo's `gi
 
 ## Work items
 
-Each work item gets one inner branch named from a unique plain feature slug chosen at session start. A plain slug has no slash and is unique in the inner repo. Reuse the branch when it exists; otherwise fork it from inner `main`, unless the maintainer names a parent:
+Each work item is a directory at `dev/<effort>/`, named from a unique plain effort slug chosen at session start. A plain slug has no slash and is unique among `dev/`'s entries. The inner repo carries a single branch, `main`: work items never get branches, and the checkout never leaves `main`.
+
+At session start, ensure the work item's directory exists:
 
 ```sh
-git -C "$agent_docs" rev-parse --verify --quiet "refs/heads/$slug" \
-  || git -C "$agent_docs" branch "$slug" "${parent:-main}"
+mkdir -p "$agent_docs/dev/$slug"
 ```
 
-The inner repo has one checkout, at `$agent_docs`, always on the current work item's branch. At session start, switch the checkout to the work item's branch:
+Write docs in the checkout and commit them on `main` with targeted staging, so a session on another effort sharing the checkout never stages this session's half-written files:
 
 ```sh
-git -C "$agent_docs" switch "$slug"
+git -C "$agent_docs" add "dev/$slug"
+git -C "$agent_docs" commit -m "..."
 ```
 
 Docs placement never derives from outer HEAD, so a detached outer HEAD needs no special case. The outer branch may take the same slug when implementation starts; that name similarity is the maintainer's convention, not a mechanism the agent maintains.
 
-Write docs in the checkout and commit them on the work item's branch with explicit targeting:
-
-```sh
-git -C "$agent_docs" add -A
-git -C "$agent_docs" commit -m "..."
-```
-
-`main` holds only the durable record: `glossary.md` and `adr/`. A work item's spec, tickets, research, and any glossary or ADR edits it makes live on its branch until the work closes. Glossary and ADR edits made during a work item are provisional: they reach `main` only when the work is accepted.
+The durable record is `main`'s top level: `glossary.md` and `adr/`. A work item's spec, tickets, research, and provisional `glossary.md` and `adr/` live in its directory until the work closes. The effort's glossary terms and ADRs are provisional: they reach the durable record only by promotion, on the maintainer's explicit request.
 
 ## Layout
 
-`main` holds the durable record, and a work item's branch adds its own `dev/` subtree:
+`main` holds the durable record at its top level, and each work item adds its own directory under `dev/`:
 
 ```text
 agent-docs/
-|-- adr/                      decision records (main)
-|-- glossary.md               the repo's domain language (main)
-`-- dev/                      a work item's branch
-    `-- <feature>/
+|-- adr/                      durable decision records
+|-- glossary.md               the repo's durable domain language
+`-- dev/                      work items, one directory each
+    `-- <effort>/
         |-- spec.md           the feature spec
         |-- research/         research the feature consumes
+        |-- adr/              the effort's provisional ADRs
+        |-- glossary.md       the effort's provisional terms
         `-- tickets/
             `-- NN-slug.md    one ticket per file, NN in dependency order
 ```
@@ -81,7 +78,7 @@ A spec or ticket's Status line names its state, and the states form a closed set
 - `claimed`: an agent is working it. Set it before the work starts, so a concurrent session does not take the same item.
 - `resolved`: the work is done and committed.
 
-Set a Status line by writing the file in the inner repo's checkout and committing it on the work item's branch with explicit `-C` targeting, as above. One writer at a time: when implementer subagents run concurrently, the orchestrator, not the implementers, writes the statuses, because the single checkout has one index.
+Set a Status line by writing the file in the inner repo's checkout and committing it on `main` with targeted staging, as above. One writer at a time: when implementer subagents run concurrently, the orchestrator, not the implementers, writes the statuses, because the single checkout has one index.
 
 ## Domain language
 
@@ -91,23 +88,24 @@ Set a Status line by writing the file in the inner repo's checkout and committin
 
 A work item closes in one of two ways, both on the maintainer's explicit request. No implement flow closes a work item on its own.
 
-Abandon discards the work item's state, including any glossary or ADR edits it made:
+Abandon discards the work item whole, including its provisional `adr/` and `glossary.md`. First grep the remaining tree for the effort's path and report every citing file: the copy rule makes dangling references a discipline violation, and the grep is the assertion that catches one. The maintainer promotes a cited record first or accepts the break knowingly. Then:
 
 ```sh
-git -C "$agent_docs" switch main
-git -C "$agent_docs" branch -D "$slug"
+git -C "$agent_docs" rm -r -q "dev/$slug"
+git -C "$agent_docs" commit -m "Abandon $slug"
 ```
 
-Accept promotes the work item's durable knowledge to `main`, then discards the rest. The spec, tickets, and research are disposable; only `glossary.md` and `adr/` carry forward:
+Accept promotes the effort's provisional knowledge to the durable record, then discards the directory. Copy its `adr/` files up, merge its `glossary.md` terms, and check both against the durable record for conflicts the maintainer resolves first. Then promote and close as two commits:
 
 ```sh
-git -C "$agent_docs" switch main
-git -C "$agent_docs" checkout "$slug" -- glossary.md adr/
+cp dev/$slug/adr/*.md adr/
+git -C "$agent_docs" add adr glossary.md
 git -C "$agent_docs" diff --cached --quiet || git -C "$agent_docs" commit -m "Promote durable knowledge from $slug"
-git -C "$agent_docs" branch -D "$slug"
+git -C "$agent_docs" rm -r -q "dev/$slug"
+git -C "$agent_docs" commit -m "Close $slug"
 ```
 
-Accept runs only after the maintainer reviews and approves the outer merge. A work item that edited neither file skips the commit. Both recipes delete the branch with `-D`: a closed work item's docs are intentionally discarded, so nothing needs preserving.
+The spec, tickets, research, map, and decision tickets are disposable; only the ADRs and glossary terms carry forward. Surgical promotion is the same act at smaller scale: copy one ADR up and commit it, on the maintainer's explicit request. Accept runs only after the maintainer reviews and approves the outer merge.
 
 ## Degradation
 
@@ -125,4 +123,4 @@ A failed commit usually sits on the maintainer's machine - a signing key or cred
 
 ## Transfer
 
-Nothing pushes automatically, ever. A push, pull, force push, or history rewrite of the inner repo happens only on an explicit maintainer request. Inner `main` and work-item branches move between machines only by that request. The agent commits to the inner repo on its own; it does not merge inner branches, move refs, or rewrite inner history without the maintainer's request.
+Nothing pushes automatically, ever. A push, pull, force push, or history rewrite of the inner repo happens only on an explicit maintainer request. Inner `main` moves between machines only by that request. The agent commits to the inner repo on its own; it does not move refs or rewrite inner history without the maintainer's request.

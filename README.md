@@ -26,7 +26,7 @@ Build a /prototype for a local SQLite cache layer
 
 Upstream `mattpocock/skills` assumes you own the repository and can commit specialized agent documentation, managed blocks, and setup configs into it. This adaptation makes the workflow portable across any codebase:
 
-* Zero repo footprint: Specs, tickets, research, glossary edits, and ADRs live in a standalone inner Git repo inside `.git`. Nothing appears in `git status`, nothing gets wiped by `git clean`, and inner branches never appear in the outer repo.
+* Zero repo footprint: Specs, tickets, research, glossary edits, and ADRs live in a standalone inner Git repo inside `.git`. Nothing appears in `git status`, nothing gets wiped by `git clean`, and the inner repo never appears in the outer repo.
 * No setup ritual: Skills discover your repo's existing lint rules, steering files, and contributing docs at runtime instead of relying on initialization scripts or convention files.
 * Existing issue trackers: Skills read GitHub Issues (or whichever tracker you specify) rather than maintaining a separate issue store.
 * Global writing standard: The plain-ASCII writing standard lives in your global `AGENTS.md` (for example `~/.config/opencode/AGENTS.md`), so every session and subagent carries it without a wrapper skill or repo-level config.
@@ -38,13 +38,13 @@ Upstream `mattpocock/skills` assumes you own the repository and can commit speci
 
 ## Under the hood
 
-* Agent Docs: Work state lives in a standalone inner repo at `.git/agent-docs`, with one inner branch per work item and one checkout always on the active work item's branch. The `agent-docs` skill is its single definition: location, layout, work item state, closing, degradation, and transfer.
-* Closing a work item: after the outer merge lands, run `/close-docs`: accepting promotes a branch's glossary and ADR edits to inner `main` and discards the branch; abandoning discards the branch whole. Nothing closes automatically.
+* Agent Docs: Work state lives in a standalone inner repo at `.git/agent-docs`, with one directory per work item under `dev/` and one checkout always on inner `main`. The `agent-docs` skill is its single definition: location, layout, work item state, closing, degradation, and transfer.
+* Closing a work item: after the outer merge lands, run `/close-docs`: accepting promotes an effort's glossary and ADR files to the durable record and removes its directory; abandoning removes the directory whole. Nothing closes automatically.
 * Reading Agent Docs: IDE file trees hide `.git`, but the inner repo holds ordinary files. Pass `-C` explicitly so Git targets the inner repo rather than the outer repo:
 
 ```bash
-git -C .git/agent-docs branch --list                          # inner main and each work item
-git -C .git/agent-docs show <slug>:dev/<feature>/spec.md      # read a work item's spec
+git -C .git/agent-docs branch --list                          # inner main
+git -C .git/agent-docs show main:dev/<feature>/spec.md        # read a work item's spec
 ```
 
 * Browsing in VS Code: add this to your user `settings.json` (not a repo's `.vscode/`), so the inner repo shows in the Explorer while the rest of `.git` stays hidden:
