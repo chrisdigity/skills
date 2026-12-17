@@ -47,4 +47,4 @@ A rejection with a load-bearing reason - one a future explorer would need to avo
 
 Once the user confirms shared understanding, the design session ends. State what the shared understanding settled, and name the natural next step as advice the user chooses: for planned work, `/to-spec` or `/to-tickets` publish it; the user decides.
 
-Implementation normally starts in a fresh session, so a long design session's context is not spent on test-and-fix passes. Implement in this same session only when context usage is low and the implementation scope is tiny. The session branch persists through implementation: do not recreate it at handoff.
+Implementation normally starts in a fresh session, so a long design session's context is not spent on test-and-fix passes. Implement in this same session only when context usage is low and the implementation scope is tiny.
