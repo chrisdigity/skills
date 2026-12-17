@@ -7,7 +7,8 @@ If you are the user's main session, spin up a **background agent** for the legwo
 
 Its job:
 
-1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
-2. Write the findings to a single Markdown file, citing each claim's source, and date it. The caller names the file; default to `<topic>.md`.
-3. Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. Save the file in the work item's `research/` subdirectory, written in the work item's directory as the agent-docs skill defines. If no work item is active, the degradation applies. Say where you saved it: the findings are point-in-time, so a reader knows to re-verify them before relying on them.
-4. Anything a durable document (the glossary, an ADR) needs from the findings is distilled into that document; durable documents never reference research by path.
+1. Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. Research needs no work item: findings are durable from birth, saved to the durable record's `research/` directory.
+2. Check `research/` for prior findings on the topic. If a file covers it, say so and work from it: refresh stale content in place, renaming the file to the new capture date, or extend it with a dated section. Write a new file only when the topic is genuinely new; the inner repo's history keeps any replaced version.
+3. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
+4. Write the findings to a single Markdown file, citing each claim's source. The caller names the file; the default is `YYYY-MM-DD-<topic>.md`, where the date is the capture date: it makes staleness visible at a glance and gives same-topic findings from different days distinct names. Say where you saved it: the findings are point-in-time, so a reader knows to re-verify them before relying on them.
+5. Anything a durable document (the glossary, an ADR) needs from the findings is distilled into that document; durable documents never reference research by path.

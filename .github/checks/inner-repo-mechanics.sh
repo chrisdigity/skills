@@ -13,21 +13,21 @@ source "$script_dir/fixture-setup.sh"
 [ -n "$inner_init_commit" ] || fail "inner main has no commit"
 ok "standalone inner repo at the main gitdir path with inner main"
 
-# Seed main with the durable record: glossary and adr.
-mkdir -p "$agent_docs/adr"
+# Seed main with the durable record: glossary, adr, and research.
+mkdir -p "$agent_docs/adr" "$agent_docs/research"
 printf '# Domain\n\n' > "$agent_docs/glossary.md"
 printf '# 0001 Seed decision\n\nA seed ADR.\n' > "$agent_docs/adr/0001-seed.md"
-git -C "$agent_docs" add adr glossary.md
+printf 'Finding from a primary source.\n' > "$agent_docs/research/2026-01-01-topic.md"
+git -C "$agent_docs" add adr glossary.md research
 git -C "$agent_docs" commit -qm "Seed durable record"
 ok "durable record seeded on inner main"
 
 # Work items: directories under dev/, one per plain effort slug.
 slug=alpha-feature
 case "$slug" in */*) fail "slug is not plain";; esac
-mkdir -p "$agent_docs/dev/$slug/tickets" "$agent_docs/dev/$slug/research" "$agent_docs/dev/$slug/adr"
+mkdir -p "$agent_docs/dev/$slug/tickets" "$agent_docs/dev/$slug/adr"
 printf 'Status: ready-for-agent\n\n# Shiny feature\n' > "$agent_docs/dev/$slug/spec.md"
 printf 'Blocked by: none\n\n# 01 slice\n' > "$agent_docs/dev/$slug/tickets/01-slice.md"
-printf 'Finding from a primary source.\n' > "$agent_docs/dev/$slug/research/topic.md"
 printf '# 0002 Effort decision\n\nAn effort ADR.\n' > "$agent_docs/dev/$slug/adr/0002-effort.md"
 printf 'cancellation: ending an order before fulfilment\n' > "$agent_docs/dev/$slug/glossary.md"
 git -C "$agent_docs" add "dev/$slug"
@@ -58,6 +58,7 @@ git -C "$agent_docs" show main:adr/0002-effort.md | grep -q "Effort decision" ||
 git -C "$agent_docs" show main:glossary.md | grep -q cancellation || fail "accept did not promote the glossary term"
 [ ! -e "$agent_docs/dev/$slug" ] || fail "accepted effort directory still exists on disk"
 if git -C "$agent_docs" ls-tree -r --name-only main | grep -q "^dev/$slug/"; then fail "accepted effort directory still in main's tree"; fi
+git -C "$agent_docs" show "main:research/2026-01-01-topic.md" | grep -q "primary source" || fail "accept disturbed the durable research record"
 ok "accept promotes durable knowledge and discards the directory"
 
 # Abandon discards the directory whole; the citation grep catches dangling references.
@@ -72,6 +73,7 @@ git -C "$agent_docs" rm -r -q "dev/$slug2"
 git -C "$agent_docs" commit -qm "Abandon $slug2"
 [ ! -e "$agent_docs/dev/$slug2" ] || fail "abandoned effort directory still exists on disk"
 if git -C "$agent_docs" show main:glossary.md | grep -q abandoned-term; then fail "abandoned glossary term reached the durable record"; fi
+git -C "$agent_docs" show "main:research/2026-01-01-topic.md" | grep -q "primary source" || fail "abandon disturbed the durable research record"
 ok "abandon discards the directory and the grep catches dangling references"
 
 # Degradation outside a repo: no files written.

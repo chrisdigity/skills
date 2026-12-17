@@ -40,6 +40,7 @@ Upstream `mattpocock/skills` assumes you own the repository and can commit speci
 
 * Agent Docs: Work state lives in a standalone inner repo at `.git/agent-docs`, with one directory per work item under `dev/` and one checkout always on inner `main`. The `agent-docs` skill is its single definition: location, layout, work item state, closing, degradation, and transfer.
 * Closing a work item: after the outer merge lands, run `/close-docs`: accepting promotes an effort's glossary and ADR files to the durable record and removes its directory; abandoning removes the directory whole. Nothing closes automatically.
+* Research retention: research findings are durable from birth. They live in the durable record's `research/` directory, outside the work items `/close-docs` removes. The `research` skill checks `research/` for prior findings on a topic before investigating, and refreshes stale files in place.
 * Reading Agent Docs: IDE file trees hide `.git`, but the inner repo holds ordinary files. Pass `-C` explicitly so Git targets the inner repo rather than the outer repo:
 
 ```bash

@@ -5,7 +5,7 @@ description: Agent Docs' definition - location, resolution, creation, layout, wo
 
 # Agent Docs
 
-Agent Docs is where planned work and provisional domain knowledge live: feature specs, tickets, research, glossary edits, and ADRs, held in one directory per work item until the work is accepted or abandoned. Raw intake lives in the issue tracker the prompt designates; Agent Docs holds planned work only. This skill is its single definition of location and mechanics, so skills that touch tracked work state invoke it rather than carrying prose of their own.
+Agent Docs is where planned work and provisional domain knowledge live: feature specs, tickets, glossary edits, and ADRs, held in one directory per work item until the work is accepted or abandoned. Research findings are durable from birth in the top-level `research/` directory. Raw intake lives in the issue tracker the prompt designates; Agent Docs holds planned work only. This skill is its single definition of location and mechanics, so skills that touch tracked work state invoke it rather than carrying prose of their own.
 
 ## Location and resolution
 
@@ -48,9 +48,11 @@ git -C "$agent_docs" add "dev/$slug"
 git -C "$agent_docs" commit -m "..."
 ```
 
+Durable research is the one durable location sessions write during work, so stage the specific file: `git -C "$agent_docs" add "research/$file"`.
+
 Docs placement never derives from outer HEAD, so a detached outer HEAD needs no special case. The outer branch may take the same slug when implementation starts; that name similarity is the maintainer's convention, not a mechanism the agent maintains.
 
-The durable record is `main`'s top level: `glossary.md` and `adr/`. A work item's spec, tickets, research, and provisional `glossary.md` and `adr/` live in its directory until the work closes. The effort's glossary terms and ADRs are provisional: they reach the durable record only by promotion, on the maintainer's explicit request.
+The durable record is `main`'s top level: `glossary.md`, `adr/`, and `research/`. A work item's spec, tickets, and provisional `glossary.md` and `adr/` live in its directory until the work closes. The effort's glossary terms and ADRs are provisional: they reach the durable record only by promotion, on the maintainer's explicit request. Research is durable from birth: findings go straight into `research/`, never under `dev/`, because their validity does not depend on any work item's outcome.
 
 ## Layout
 
@@ -59,15 +61,17 @@ The durable record is `main`'s top level: `glossary.md` and `adr/`. A work item'
 ```text
 agent-docs/
 |-- adr/                      durable decision records
-|-- glossary.md               the repo's durable domain language
-`-- dev/                      work items, one directory each
-    `-- <effort>/
-        |-- spec.md           the feature spec
-        |-- research/         research the feature consumes
-        |-- adr/              the effort's provisional ADRs
-        |-- glossary.md       the effort's provisional terms
-        `-- tickets/
-            `-- NN-slug.md    one ticket per file, NN in dependency order
+|-- dev/                      work items, one directory each
+|   `-- <effort>/
+|       |-- adr/              the effort's provisional ADRs
+|       |-- decisions/        the effort's wayfinder decision tickets
+|       |   `-- NN-slug.md    one ticket per file, NN in dependency order
+|       |-- tickets/          the effort's work tickets, derived from spec.md
+|       |   `-- NN-slug.md    one ticket per file, NN in dependency order
+|       |-- glossary.md       the effort's provisional terms
+|       `-- spec.md           the feature spec
+|-- research/                 durable research findings, dated at capture
+`-- glossary.md               the repo's durable domain language
 ```
 
 ## Work item state
@@ -105,7 +109,7 @@ git -C "$agent_docs" rm -r -q "dev/$slug"
 git -C "$agent_docs" commit -m "Close $slug"
 ```
 
-The spec, tickets, research, map, and decision tickets are disposable; only the ADRs and glossary terms carry forward. Surgical promotion is the same act at smaller scale: copy one ADR up and commit it, on the maintainer's explicit request. Accept runs only after the maintainer reviews and approves the outer merge.
+The spec, tickets, map, and decision tickets are disposable; the ADRs and glossary terms carry forward by promotion, and research already lives in the durable record. Surgical promotion is the same act at smaller scale: copy one ADR up and commit it, on the maintainer's explicit request. Accept runs only after the maintainer reviews and approves the outer merge.
 
 ## Degradation
 

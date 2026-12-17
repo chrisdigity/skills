@@ -3,7 +3,7 @@ name: close-docs
 description: "Close a work item's Agent Docs state - accept its durable knowledge or abandon it - on the maintainer's explicit request, never automatically."
 ---
 
-Finished work leaves state behind in its effort directory: the spec that proposed it, the tickets that drove it, the research that fed it, and its provisional glossary and ADR files. The durable record is the top-level glossary and ADRs; the effort directory holds the rest. This skill closes a work item one of two ways.
+Finished work leaves state behind in its effort directory: the spec that proposed it, the tickets that drove it, and its provisional glossary and ADR files. The durable record is the top-level glossary, ADRs, and research; the effort directory holds the rest. This skill closes a work item one of two ways.
 
 Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; its targeting keeps every command off the outer repo's tracked tree.
 
