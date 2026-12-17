@@ -54,11 +54,13 @@ Ask the user:
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
 
+Where an amendment invalidates an existing unresolved ticket, put the choice to the user: edit it, delete it, or leave it.
+
 Iterate until the user approves the breakdown.
 
 ### 5. Publish the tickets to Agent Docs
 
-Write one file per ticket, named and numbered as the agent-docs skill's layout defines, from `01` in dependency order (blockers first). One ticket per file, never a single combined file. Each file uses the template below; each one's "Blocked by" lists the numbers/titles it depends on. Commit the tickets in the work item's directory, as the agent-docs skill defines.
+Write one file per ticket, named and numbered as the agent-docs skill's layout defines, numbered from one past the highest existing ticket number in the directory, in dependency order (blockers first). Never rewrite or delete an existing ticket file; where a new ticket revisits a system a resolved ticket delivered, cite that ticket in the body, and it may appear in Blocked by with a "(resolved)" annotation. One ticket per file, never a single combined file. Each file uses the template below; each one's "Blocked by" lists the numbers/titles it depends on. Commit the tickets in the work item's directory, as the agent-docs skill defines.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 

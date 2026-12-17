@@ -15,7 +15,7 @@ If the user passed a ticket reference, read that ticket from Agent Docs and stat
 
 ## The ticket graph
 
-The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets ready to be worked: tickets whose blockers are all resolved.
+The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets ready to be worked: unresolved tickets whose blockers are all resolved.
 
 The goal is the entire scope implemented on a single **integration branch**, with every ticket's Status line at `resolved`.
 
