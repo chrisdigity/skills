@@ -34,7 +34,7 @@ Use this template for writing the PR body:
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from the repo's glossary; call the Skill tool with "agent-docs" to read it.
+Skip all preambles and keep prose brief. Use the user's domain language from the repo's glossary and design docs; call the Skill tool with "agent-docs" to read them.
 
 ### Summary
 

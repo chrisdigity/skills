@@ -39,7 +39,7 @@ This means that the review agent should be responsible for imposing coding stand
 - A skill (`skills/<name>/`): routing fixes go in the description, content fixes in the body. Every skill edit follows the `writing-for-agents` skill.
 - The global `AGENTS.md`: writing-standard and precedence fixes land in it. A fix that belongs to one specialist skill goes to that skill, not the global file.
 - The repo's guardrails (`package.json` scripts, CI workflows, pre-commit hooks, the repo's linter config): deterministic checks live here, expressed the way this repo already expresses them.
-- The glossary and ADRs in Agent Docs: domain-language and decision gaps land there through `domain-modeling`, not in a new standards document.
+- The glossary, ADRs, and design docs in Agent Docs: domain-language, decision, and behavior gaps land there through `domain-modeling`, not in a new standards document.
 
 ### Precedence
 

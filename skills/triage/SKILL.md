@@ -42,7 +42,7 @@ Verify the claim where it can be verified: for a bug, reproduce it from the repo
 
 Give a recommendation with reasoning: a brief codebase summary relevant to the request, the redundancy and prior-rejection findings, and the verification result. If the request is thin on detail, say exactly what is missing and let the user decide whether to ask the reporter. Wait for the user's decision.
 
-If the request needs fleshing out before it can be judged, call the Skill tool with "grilling" and shape the request through its rounds of questions - each round asks the questions whose prerequisites have settled, then waits for the answers - updating Agent Docs' glossary and ADRs inline as decisions land.
+If the request needs fleshing out before it can be judged, call the Skill tool with "grilling" and shape the request through its rounds of questions - each round asks the questions whose prerequisites have settled, then waits for the answers - updating Agent Docs' glossary, ADRs, and design docs inline as decisions land.
 
 ### 4. Record the outcome
 

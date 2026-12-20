@@ -10,7 +10,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
 - Call the Skill tool with "codebase-design" for the architecture vocabulary and its principles; use its terms exactly, and never the framings it rejects.
-- The domain language in the project's glossary gives names to good seams; the ADRs record decisions this command should not re-litigate. Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation.
+- The domain language in the project's glossary gives names to good seams; the ADRs record decisions this command should not re-litigate; the design docs record the current behavior and rules this command must preserve. Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation.
 
 ## Process
 
@@ -21,7 +21,7 @@ This command is _informed_ by the project's domain model and built on a shared d
 - If the user named a direction (a module, a subsystem, a pain point), take it, and skip the inference below.
 - Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
 
-Read the project's domain glossary and any ADRs in the area you're touching first, through the agent-docs skill.
+Read the project's domain glossary, design docs, and any ADRs in the area you're touching first, through the agent-docs skill.
 
 Then spawn a sub-agent with a fresh context window to walk the codebase. Don't follow rigid heuristics; explore organically and note where you experience friction:
 
