@@ -9,6 +9,14 @@ You have been provided a ticket or a spec. A spec comes with tickets that descri
 
 Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; ensure the work item's directory exists through it at session start. Specs and tickets live in Agent Docs, never in the repo's tree.
 
+## Design truth
+
+Design docs hold the current behavior and rules for one subject. Read the matching subjects for the area you work in, alongside the glossary and ADRs, before the first ticket.
+
+For every ticket that changes behavior, update the effort's affected design draft, or add a retired subject to the effort's retired list, as the agent-docs skill defines. Write drafts and retired-list entries only; durable design changes only at close-docs accept, never from an implement run. A ticket that only refactors code without changing behavior leaves the drafts alone.
+
+The domain-modeling skill owns the content rules for a design doc.
+
 ## Scope
 
 If the user passed a ticket reference, read that ticket from Agent Docs and state its title before starting; if the reference is ambiguous, ask. Otherwise, implement the spec's whole ticket graph.
@@ -44,6 +52,7 @@ Each implementer:
 
 - confirms the checkout is on the integration branch before starting, and switches onto it if not;
 - calls the Skill tool with `tdd` to build the ticket at the agreed seams, running the typechecker and targeted test files regularly and the full test suite once at the end;
+- updates the effort's affected design draft or retired list when the ticket changes behavior, as the Design truth section defines;
 - commits the work on the integration branch;
 - reports done, or blocked: a test it cannot fix, work it cannot complete, an ambiguity the spec does not answer.
 
