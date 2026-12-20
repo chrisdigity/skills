@@ -3,7 +3,7 @@ name: close-docs
 description: "Close a work item's Agent Docs state - accept its durable knowledge or abandon it - on the maintainer's explicit request, never automatically."
 ---
 
-Finished work leaves state behind in its effort directory: the spec that proposed it, the tickets that drove it, and its provisional glossary and ADR files. The durable record is the top-level glossary, ADRs, and research; the effort directory holds the rest. This skill closes a work item one of two ways.
+Finished work leaves state behind in its effort directory: the spec that proposed it, the tickets that drove it, and its provisional glossary, ADR, and design files. The durable record is the top-level glossary, ADRs, design docs, and research; the effort directory holds the rest. This skill closes a work item one of two ways.
 
 Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation; its targeting keeps every command off the outer repo's tracked tree.
 
@@ -19,4 +19,4 @@ One mode: standalone, on the maintainer's explicit request (`/close-docs`). List
 
 Cleanup never runs automatically. The skills that build a feature end at the commit or the PR; the maintainer's explicit request is the only trigger, commonly a final commit before submitting a pull request, or a sweep once the results are accepted.
 
-For each work item the maintainer picks, ask whether to accept or abandon it, then run the matching recipe as the agent-docs skill defines: accept promotes the effort's glossary and ADR files to the durable record and removes its directory; abandon removes the directory whole, after the citation grep. A closed work item's disposable docs are intentionally discarded: its durable decisions already live in the durable record when accepted, and nothing is kept when abandoned. Confirm the result: the checkout no longer contains `dev/$slug`.
+For each work item the maintainer picks, ask whether to accept or abandon it, then run the matching recipe as the agent-docs skill defines. Accept promotes the effort's glossary, ADRs, and design subjects to the durable record, deletes the durable design subjects listed in the effort's retired list, and removes the effort directory; abandon removes the directory whole after the citation grep. Disposal is intentional: accept promotes durable knowledge first, and an abandoned directory is gone from the current tree. Confirm the result: the checkout no longer contains `dev/$slug`.
