@@ -28,6 +28,9 @@ This writing standard applies to all agent prose: chat responses, research summa
 ### Core rule
 State concrete facts directly without smoothing them into generic prose. Use active voice, short declarative sentences, and concrete nouns over abstract gerunds. Fix what the sentence is doing, not just isolated words.
 
+### Code comments
+Write comments sparingly. A comment states what the code is, never why it is or what design it serves.
+
 ### Prohibited patterns
 1. Meta-commentary and interpretive tails: Do not add sentences explaining why an ordinary fact matters, vague `-ing` tails (*"highlighting its importance"*, *"ensuring seamless operation"*), or conversational openers and closers (*"It's important to note"*, *"In conclusion"*, *"Overall"*). Cut: *stands as, testament, pivotal, crucial, underscores, reflects broader, marks a shift, enduring legacy*.
 2. Dressed-up verbs: Use *is*, *has*, and *does*. Cut: *serves as, functions as, represents, boasts, features, offers*.
