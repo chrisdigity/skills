@@ -39,5 +39,108 @@ if [ -n "$unknown" ]; then
   echo "$unknown"
 fi
 
+# 5. Every relative Markdown reference in a skill file resolves to a file.
+# Fenced code blocks, inline code, and placeholder targets are ignored.
+is_placeholder() {
+  case "$1" in
+    *'<'*|*'>'*|*'{'*|*'}'*|*'$'*|*'*'*|*'...'*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+normalize_ref() {
+  printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'
+}
+
+check_ref_target() {
+  local dir=$1 file=$2 target=$3 inner rest after path
+  case "$target" in
+    ''|'#'*|http://*|https://*|mailto:*|'/'*) return 0 ;;
+  esac
+  if [ "${target#<}" != "$target" ]; then
+    rest=${target#'<'}
+    case "$rest" in
+      *'>'*) ;;
+      *) return 0 ;;
+    esac
+    inner=${rest%%'>'*}
+    after=${rest#*'>'}
+    case "$after" in
+      ''|' '*|$'\t'*) ;;
+      *) return 0 ;;
+    esac
+    is_placeholder "$inner" && return 0
+    target=$inner
+  else
+    target=${target%%[[:space:]]*}
+    is_placeholder "$target" && return 0
+  fi
+  path=${target%%#*}
+  [ -n "$path" ] || return 0
+  case "/$path/" in
+    */NN/*|*/NN-*) return 0 ;;
+  esac
+  [ -e "$dir/$path" ] || echo "  $file -> $target"
+}
+
+dangling=$(find skills -type f -name '*.md' | while read -r file; do
+  dir=$(dirname "$file")
+  body=$(awk '
+    {
+      line = $0
+      if (line ~ /^[[:space:]]*(```|~~~)/) { fence = !fence; next }
+      if (fence) next
+      while (match(line, /`[^`]*`/)) {
+        line = substr(line, 1, RSTART - 1) substr(line, RSTART + RLENGTH)
+      }
+      print line
+    }
+  ' "$file")
+
+  # Inline links: [text](target)
+  while IFS= read -r target; do
+    [ -n "$target" ] && check_ref_target "$dir" "$file" "$target"
+  done < <(printf '%s\n' "$body" | grep -oE '\]\([^)]*\)' | sed 's/^](//; s/)$//')
+
+  # Link definitions: [id]: target, excluding footnote definitions [^id]: text
+  declare -A ref_defs=()
+  while IFS=$'\t' read -r label target; do
+    [ -n "$label" ] || continue
+    norm=$(normalize_ref "$label")
+    ref_defs["$norm"]="$target"
+    check_ref_target "$dir" "$file" "$target"
+  done < <(printf '%s\n' "$body" | awk '
+    {
+      line = $0
+      if (line ~ /^[[:space:]]*\[[^]]+\]:[[:space:]]*/ && line !~ /^[[:space:]]*\[\^/) {
+        label = line
+        sub(/^[[:space:]]*\[/, "", label)
+        sub(/\]:.*/, "", label)
+        target = line
+        sub(/^[[:space:]]*\[[^]]+\]:[[:space:]]*/, "", target)
+        print label "\t" target
+      }
+    }
+  ')
+
+  # Reference-style links: [text][id] and [text][]
+  while IFS= read -r ref; do
+    [ -n "$ref" ] || continue
+    inner=${ref#\[}
+    text=${inner%%\]\[*}
+    id=${inner#*\]\[}
+    id=${id%]}
+    [ -n "$id" ] || id=$text
+    norm=$(normalize_ref "$id")
+    if [ -z "${ref_defs[$norm]+x}" ]; then
+      echo "  $file -> unresolved reference [$id]"
+    fi
+  done < <(printf '%s\n' "$body" | grep -oE '\[[^]]+\]\[[^]]*\]')
+done)
+if [ -n "$dangling" ]; then
+  note "dangling relative Markdown references:"
+  echo "$dangling"
+fi
+
 if [ "$fail" -eq 0 ]; then echo "skill graph: all checks pass"; fi
 exit "$fail"
