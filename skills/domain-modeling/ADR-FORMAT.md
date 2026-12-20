@@ -36,11 +36,11 @@ When two ADRs record conflicting decisions, flag them for maintainer review. Do 
 
 All three of these must be true:
 
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will look at the code and wonder "why on earth did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
+1. Would changing it later be an exception, not normal iteration? A durable constraint stays put as the work goes on; behavior expected to change under normal iteration belongs in a design doc.
+2. Is it surprising without context? A future reader will look at the code and wonder "why on earth did they do it this way?"
+3. Is it the result of a real trade-off? There were genuine alternatives and you picked one for specific reasons
 
-If a decision is easy to reverse, skip it: you'll just reverse it. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
+If a decision would change under normal iteration, it is design-doc behavior, not an ADR. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
 
 ### What qualifies
 
@@ -51,3 +51,7 @@ If a decision is easy to reverse, skip it: you'll just reverse it. If it's not s
 - **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
 - **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
 - **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it; otherwise someone will suggest GraphQL again in six months.
+
+## Before recording an ADR
+
+Run the ADR offer check in the domain-modeling skill before recording; see [SKILL.md](./SKILL.md#offer-adrs-sparingly).

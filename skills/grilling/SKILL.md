@@ -33,15 +33,15 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 Before the first round, set up the design session. With a working directory, call the Skill tool with "agent-docs" for Agent Docs' location and mechanics: ensure this session's effort directory exists in the checkout - a session already working a work item, such as a wayfinder effort, works in that item's directory - so every docs write this session makes lands there.
 
-Still at session start, call the Skill tool with "domain-modeling" to read the existing `glossary.md` and `adr/` from the inner repo's checkout. Do this before the interview so the design starts from the current domain model.
+Still at session start, call the Skill tool with "domain-modeling" to read the existing `glossary.md`, `adr/`, and `design/` from the inner repo's checkout. Do this before the interview so the design starts from the current domain model and current behavior.
 
 With no working directory, or where Agent Docs cannot exist, skip both steps and degrade to in-session behavior: nothing is written anywhere, and the shared understanding lives in this conversation alone. Say so to the user.
 
 ## Capturing the domain
 
-Decisions made during the interview often deserve recording. Keep the domain-modeling skill at work as terms resolve and decisions land; it writes each glossary term and ADR inline as it crystallises. Where Agent Docs is unavailable, follow its degradation and keep everything in-session.
+Decisions made during the interview often deserve recording. Keep the domain-modeling skill at work as terms resolve and decisions land; it writes each glossary term and ADR inline as it crystallises, and writes design drafts as behavior decisions do. Where Agent Docs is unavailable, follow its degradation and keep everything in-session.
 
-A rejection with a load-bearing reason - one a future explorer would need to avoid re-suggesting the same thing - earns an offer to record it as an ADR; skip ephemeral reasons and self-evident ones.
+A rejection with a load-bearing reason - one a future explorer would need to avoid re-suggesting the same thing - goes through the ADR offer check: domain-modeling states which ADR tests pass and why the rejection is a durable constraint rather than design-doc behavior, and records it only after the maintainer approves. The maintainer may redirect it to a design draft instead.
 
 ## At shared understanding
 
