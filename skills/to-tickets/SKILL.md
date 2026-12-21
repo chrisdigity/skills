@@ -7,7 +7,7 @@ description: "Break a plan, spec, or the current conversation into a set of trac
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. Write the tickets into the work item's directory, through the inner repo's checkout as the agent-docs skill defines. If the source is a feature spec already in Agent Docs, the tickets land in that feature's directory. If no spec names the feature, agree the feature name with the user first: tickets need a feature directory.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. Write the tickets into the work item's directory, through the docs worktree as the agent-docs skill defines. If the source is a feature spec already in Agent Docs, the tickets land in that feature's directory. If no spec names the feature, agree the feature name with the user first: tickets need a feature directory.
 
 Raw issues in the issue tracker are a source like any other text: read them when the user passes a reference, and never write to the issue tracker - Agent Docs is this skill's only destination.
 

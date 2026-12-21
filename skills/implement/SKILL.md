@@ -42,7 +42,7 @@ Check the working tree is clean. If it is not, ask: stash the changes, work in a
 
 Take the first frontier ticket in dependency order, then:
 
-1. Claim it: set its Status line to `claimed` in the inner repo's checkout and commit it on inner `main`, as the agent-docs skill defines.
+1. Claim it: set its Status line to `claimed` in the docs worktree and commit it on the single ref `refs/agent-docs/main`, as the agent-docs skill defines.
 2. Dispatch a fresh **implementer subagent**, and wait for its report before the next ticket. Name the ticket in the dispatch and give the implementer context pointers to the spec, the tickets, the agreed seams, the fixed point, and any research notes. Don't duplicate information the pointers already carry.
 3. When the implementer reports done, resolve it: set the Status line to `resolved` the same way.
 
@@ -72,7 +72,7 @@ The feature is then ready for the maintainer to review; closing it is the mainta
 When the user explicitly asks for parallel implementation and the graph has independent tickets, run several implementers concurrently. The deltas from the serial loop:
 
 - Each implementer works in its **own outer worktree** on its **own branch** forked from the integration branch: two concurrent writers cannot share one checkout or index.
-- Status writes move to **you**, the orchestrator, for the whole run: implementers run concurrently, and the inner repo's single checkout has one index, so only the orchestrator commits status changes. Claim each ticket when its implementer starts; resolve it when its work lands.
+- Status writes move to **you**, the orchestrator, for the whole run: implementers run concurrently, and the docs worktree's single checkout has one index, so only the orchestrator commits status changes. Claim each ticket when its implementer starts; resolve it when its work lands.
 - Land each completed implementer's branch with a **merger subagent**: squash-merge (`git merge --squash`) as one commit named for the ticket. The integration branch reads as one commit per ticket, with no merge bubbles; a regular merge is justified only when the user asks to preserve the branch's history. The implementer does not sync the integration tip into its own branch, so conflicts from a moved tip surface at landing, where the merger resolves them.
 - When a landing changes the frontier, dispatch implementers for the newly available tickets.
 - After the end-of-run code-review and the fix pass, clean up every implementer worktree and delete its branch: a squash-merged branch is fully absorbed into its landing commit.

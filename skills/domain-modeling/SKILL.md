@@ -11,7 +11,7 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. The glossary, ADRs, and design docs are Agent Docs contents, and Agent Docs is their sole working location. No domain doc enters the outer repo's tracked tree.
 
-At the start of a design session, read the existing glossary, ADRs, and design docs before challenging or changing the model. Read them from the inner repo's checkout, which the agent-docs skill locates. Design docs sit in `design/<domain>/`, one file per subject: list the domains and open the subjects the session touches rather than reading all of them.
+At the start of a design session, read the existing glossary, ADRs, and design docs before challenging or changing the model. Read them from the docs worktree, which the agent-docs skill locates. Design docs sit in `design/<domain>/`, one file per subject: list the domains and open the subjects the session touches rather than reading all of them.
 
 Create files lazily: only when there is something to write. The glossary is created when the first term is resolved, `adr/` when the first ADR is needed, and `design/` when the first design doc is written. Where Agent Docs is unavailable, its degradation applies.
 

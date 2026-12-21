@@ -33,7 +33,7 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 Before the first round, set up the design session. With a working directory, call the Skill tool with "agent-docs" for Agent Docs' location and mechanics: ensure this session's effort directory exists in the checkout - a session already working a work item, such as a wayfinder effort, works in that item's directory - so every docs write this session makes lands there.
 
-Still at session start, call the Skill tool with "domain-modeling" to read the existing `glossary.md`, `adr/`, and `design/` from the inner repo's checkout. Do this before the interview so the design starts from the current domain model and current behavior.
+Still at session start, call the Skill tool with "domain-modeling" to read the existing `glossary.md`, `adr/`, and `design/` from the docs worktree. Do this before the interview so the design starts from the current domain model and current behavior.
 
 With no working directory, or where Agent Docs cannot exist, skip both steps and degrade to in-session behavior: nothing is written anywhere, and the shared understanding lives in this conversation alone. Say so to the user.
 

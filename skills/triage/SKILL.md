@@ -15,7 +15,7 @@ Two things triage never does: it never creates an issue store, and it never crea
 
 If no source is designated, say so and ask which to read before evaluating anything.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation, and write through the inner repo's checkout into the work item's directory. Agent Docs holds triage's outcomes:
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation, and write through the docs worktree into the work item's directory. Agent Docs holds triage's outcomes:
 
 - An issue that needs fleshing out becomes a feature spec in Agent Docs, ready for tickets.
 - An issue addressable as-is is handled in conversation and stored nowhere.

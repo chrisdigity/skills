@@ -5,7 +5,7 @@ description: "Turn the current conversation into a spec published to Agent Docs:
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. Write the spec into the work item's directory, through the inner repo's checkout as the agent-docs skill defines.
+Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanics, status vocabulary, domain language, and degradation. Write the spec into the work item's directory, through the docs worktree as the agent-docs skill defines.
 
 ## Process
 
