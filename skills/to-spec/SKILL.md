@@ -13,8 +13,6 @@ Call the Skill tool with "agent-docs" for Agent Docs' location, layout, mechanic
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. When the work item already holds a spec, its testing decisions are the settled seams. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-Check with the user that these seams match their expectations.
-
 3. Write the spec using the template below and publish it to Agent Docs in the work item's directory (the template's Status line is the first line of the file). When the work item's directory already holds a spec.md, read it first and amend it rather than replacing it: fold the conversation's revisions into the body, keep every story and decision that the conversation does not touch verbatim, and append a dated entry to an Amendments section (created by the first amendment) recording the source (the decision ticket's path, or the conversation) and what changed. Commit the write, as the agent-docs skill defines.
 
 When the conversation ends in declining the request, say so and stop: nothing is written to Agent Docs. A declined request leaves no record; if the idea returns, it is argued fresh.

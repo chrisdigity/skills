@@ -29,10 +29,10 @@ The goal is the entire scope implemented on a single **integration branch**, wit
 
 ## Before the first ticket
 
-Confirm with the user, once:
+Settle two things before the first dispatch, and state them:
 
-- The **seams** the tests will use, per the tdd skill. The spec's Testing Decisions are the starting point; existing seams are preferred to new ones.
-- The **fixed point** code-review will diff against at the end, usually the branch the integration branch forked from.
+- The **seams** the tests will use, per the tdd skill: take them from the spec's Testing Decisions; when the source has none, derive them at the highest existing seam.
+- The **fixed point** code-review will diff against at the end: the branch the integration branch forked from.
 
 Create the integration branch. If the user asks for a PR, open a draft PR after the first landing (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
@@ -43,7 +43,7 @@ Check the working tree is clean. If it is not, ask: stash the changes, work in a
 Take the first frontier ticket in dependency order, then:
 
 1. Claim it: set its Status line to `claimed` in the docs worktree and commit it on the single ref `refs/agent-docs/main`, as the agent-docs skill defines.
-2. Dispatch a fresh **implementer subagent**, and wait for its report before the next ticket. Name the ticket in the dispatch and give the implementer context pointers to the spec, the tickets, the agreed seams, the fixed point, and any research notes. Don't duplicate information the pointers already carry.
+2. Dispatch a fresh **implementer subagent**, and wait for its report before the next ticket. Name the ticket in the dispatch and give the implementer context pointers to the spec, the tickets, the settled seams, the fixed point, and any research notes. Don't duplicate information the pointers already carry.
 3. When the implementer reports done, resolve it: set the Status line to `resolved` the same way.
 
 One writer at a time: the implementer works directly on the integration branch in this session's checkout, so every code commit lands there and no merger step exists.
@@ -51,7 +51,7 @@ One writer at a time: the implementer works directly on the integration branch i
 Each implementer:
 
 - confirms the checkout is on the integration branch before starting, and switches onto it if not;
-- calls the Skill tool with `tdd` to build the ticket at the agreed seams, running the typechecker and targeted test files regularly and the full test suite once at the end;
+- calls the Skill tool with `tdd` to build the ticket at the settled seams, running the typechecker and targeted test files regularly and the full test suite once at the end;
 - updates the effort's affected design draft or retired list when the ticket changes behavior, as the Design truth section defines;
 - commits the work on the integration branch;
 - reports done, or blocked: a test it cannot fix, work it cannot complete, an ambiguity the spec does not answer.
@@ -62,7 +62,7 @@ When an implementer reports a blocker, unblock it (answer spec ambiguities, add 
 
 ## After the graph
 
-1. Once every ticket is `resolved`, call the Skill tool with `code-review` on the integration branch against the agreed fixed point. Dispatch a fresh implementer subagent to fix the findings on the integration branch.
+1. Once every ticket is `resolved`, call the Skill tool with `code-review` on the integration branch against the settled fixed point. Dispatch a fresh implementer subagent to fix the findings on the integration branch.
 2. If a draft PR exists, mark it ready for review and report the integration branch.
 
 The feature is then ready for the maintainer to review; closing it is the maintainer's judgment.
