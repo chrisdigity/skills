@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fixture-based inspection of the Agent Docs mechanics.
-# Run with: bash .github/checks/inner-repo-mechanics.sh
+# Run with: bash .github/checks/agent-docs-mechanics.sh
 # No test runner or project config is needed; all state lives in a temp repo.
 set -eu
 

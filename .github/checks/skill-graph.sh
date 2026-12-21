@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Static checks over the skill graph: names, adapters, roster, references.
-# Complements inner-repo-mechanics.sh, which pins the Agent Docs git mechanics.
+# Complements agent-docs-mechanics.sh, which pins the Agent Docs git mechanics.
 set -u
 cd "$(git rev-parse --show-toplevel)"
 fail=0

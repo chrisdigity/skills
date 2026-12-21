@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inner repo mechanics
-        run: bash .github/checks/inner-repo-mechanics.sh
+      - name: Agent Docs mechanics
+        run: bash .github/checks/agent-docs-mechanics.sh
       - name: Skill graph
         run: bash .github/checks/skill-graph.sh
