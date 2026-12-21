@@ -9,31 +9,37 @@ Agent Docs is where planned work and provisional domain knowledge live: feature 
 
 ## Location and resolution
 
-Agent Docs is a standalone Git repository inside the outer repository's main gitdir. Resolve the main gitdir and append the directory name, anchoring at the outer repo root:
+Agent Docs is a git worktree of the outer repository, checked out at `.agent-docs` in the outer repository's main worktree; its history lives on the single ref `refs/agent-docs/main`, never under `refs/heads/`. Resolve the main worktree and append `.agent-docs` to it, whether you start from the repo root, a subdirectory, or a linked worktree of the outer repository:
 
 ```sh
-outer="$(git rev-parse --show-toplevel)"
-agent_docs="$(git -C "$outer" rev-parse --path-format=absolute --git-common-dir)/agent-docs"
+outer="$(git worktree list --porcelain | sed -n 's/^worktree //p' | head -n1)"
+agent_docs="$outer/.agent-docs"
 ```
 
-From the repo root, a subdirectory, or a linked worktree of the outer repo, resolution through the main gitdir returns the same inner repo. The inner repo has its own `.git` directory, so it shares neither branches nor an index with the outer repo.
+Every location resolves that one checkout; the ref never appears in the outer branch list. The docs worktree has its own index and HEAD, so outer and docs work never stage into each other.
 
 ## Creation
 
-Create Agent Docs on demand, when tracked state is first needed and the directory is absent. Initialize a standalone repo with an inner `main` and give `main` a first commit as the history's root:
+Create Agent Docs on demand, when tracked state is first needed and the directory is absent. Seed `refs/agent-docs/main` with an empty root commit, add the worktree detached, re-point its HEAD at the ref, and write the `.agent-docs/` entry into the outer repo's `.git/info/exclude`:
 
 ```sh
-git init -q -b main "$agent_docs"
-git -C "$agent_docs" commit -q --allow-empty -m "Initialize Agent Docs"
+tree="$(git -C "$outer" mktree </dev/null)"
+root="$(git -C "$outer" commit-tree "$tree" -m "Initialize Agent Docs")"
+git -C "$outer" update-ref refs/agent-docs/main "$root"
+git -C "$outer" worktree add --detach .agent-docs refs/agent-docs/main
+git -C "$agent_docs" symbolic-ref HEAD refs/agent-docs/main
+printf '.agent-docs/\n' >> "$(git -C "$outer" rev-parse --path-format=absolute --git-common-dir)/info/exclude"
 ```
 
-Every command that reads or writes the inner repo passes `-C "$agent_docs"`. From the outer repo's working tree the index and HEAD belong to the outer repo, so never run inner commands there. `git -C "$agent_docs" add -A` stages inner-repo files, not outer-repo files.
+Every command that reads or writes the docs worktree passes `-C "$agent_docs"`. From the outer repo's working tree the index and HEAD belong to the outer repo, so never run docs commands there. The exclude entry keeps the directory out of the outer `git status`, and docs commits inherit the outer repo's config and hooks, including signing.
 
-The inner repo lives inside `.git`, which Git never tracks: the outer repo's `git status` shows nothing, `git clean` leaves it in place, and `git add` cannot leak it into an outer branch. The inner repo is not a worktree of the outer repo, so its branches never appear in the outer repo's branch list.
+## Session-start hygiene
+
+At session start, assert three kinds of state and repair each in place, reporting one visible line naming what had drifted and continuing. Repair a missing exclude entry by appending it as in creation; repair an absent checkout or stale worktree registration by pruning the stale registration first (`git worktree prune`), then re-adding per the creation flow without the seed; repair a HEAD symref that does not point at `refs/agent-docs/main` by re-pointing it at the ref. Hygiene never creates, deletes, or checks out an outer branch, so a stray ref under `refs/heads/` from whatever caused the drift stays in place as visible residue for the maintainer to remove.
 
 ## Work items
 
-Each work item is a directory at `dev/<effort>/`, named from a unique plain effort slug chosen at session start. A plain slug has no slash and is unique among `dev/`'s entries. The inner repo carries a single branch, `main`: work items never get branches, and the checkout never leaves `main`.
+Each work item is a directory at `dev/<effort>/`, named from a unique plain effort slug chosen at session start. A plain slug has no slash and is unique among `dev/`'s entries. The docs refspace, the custom ref namespace `refs/agent-docs/` in the outer repository's object database, carries a single ref, `refs/agent-docs/main`. Work items never get branches, and the docs worktree never leaves it. The ref is append-only: sessions add commits, and nothing rebases, resets, or force-updates it; a history rewrite happens only on the maintainer's explicit request.
 
 At session start, ensure the work item's directory exists:
 
@@ -41,7 +47,7 @@ At session start, ensure the work item's directory exists:
 mkdir -p "$agent_docs/dev/$slug"
 ```
 
-Write docs in the checkout and commit them on `main` with targeted staging, so a session on another effort sharing the checkout never stages this session's half-written files:
+Write docs in the checkout and commit them on the single ref with targeted staging, so a session on another effort sharing the checkout never stages this session's half-written files:
 
 ```sh
 git -C "$agent_docs" add "dev/$slug"
@@ -52,18 +58,18 @@ Durable research is the one durable location sessions write during work, so stag
 
 Docs placement never derives from outer HEAD, so a detached outer HEAD needs no special case. The outer branch may take the same slug when implementation starts; that name similarity is the maintainer's convention, not a mechanism the agent maintains.
 
-The durable record is `main`'s top level: `glossary.md`, `adr/`, `design/`, and `research/`. A work item's spec, tickets, and provisional `glossary.md`, `adr/`, and `design/` live in its directory until the work closes. The effort's glossary terms and ADRs are provisional: they reach the durable record only by promotion, on the maintainer's explicit request. Research is durable from birth: findings go straight into `research/`, never under `dev/`, because their validity does not depend on any work item's outcome.
+The durable record is the single ref's top level: `glossary.md`, `adr/`, `design/`, and `research/`. A work item's spec, tickets, and provisional `glossary.md`, `adr/`, and `design/` live in its directory until the work closes. The effort's glossary terms and ADRs are provisional: they reach the durable record only by promotion, on the maintainer's explicit request. Research is durable from birth: findings go straight into `research/`, never under `dev/`, because their validity does not depend on any work item's outcome.
 
 ## No outer citations
 
-No consuming repository's tracked file cites an Agent Docs path. A tracked reference to a path inside Agent Docs rots as soon as the work item closes, and it ties the outer repo's history to state the inner repo owns. Name a subject or an ADR by its title in prose instead.
+No consuming repository's tracked file cites an Agent Docs path. A tracked reference to a path inside Agent Docs rots as soon as the work item closes, and it ties the outer repo's history to state the docs refspace owns. Name a subject or an ADR by its title in prose instead.
 
 ## Layout
 
-`main` holds the durable record at its top level, and each work item adds its own directory under `dev/`:
+`refs/agent-docs/main` holds the durable record at its top level, and each work item adds its own directory under `dev/`:
 
 ```text
-agent-docs/
+.agent-docs/
 |-- adr/                      durable decision records
 |-- design/                   durable design docs: current behavior, one subject per file
 |   `-- <domain>/
@@ -111,11 +117,11 @@ A spec or ticket's Status line names its state, and the states form a closed set
 - `claimed`: an agent is working it. Set it before the work starts, so a concurrent session does not take the same item.
 - `resolved`: the work is done and committed.
 
-Set a Status line by writing the file in the inner repo's checkout and committing it on `main` with targeted staging, as above. One writer at a time: when implementer subagents run concurrently, the orchestrator, not the implementers, writes the statuses, because the single checkout has one index.
+Set a Status line by writing the file in the docs worktree and committing it on the single ref with targeted staging, as above. One writer at a time: when implementer subagents run concurrently, the orchestrator, not the implementers, writes the statuses, because the single checkout has one index.
 
 ## Domain language
 
-`main`'s glossary, ADRs, and design docs are the project's domain language. Read them through this skill; use the glossary's vocabulary in what you produce, and respect the ADRs and design docs in the area you touch.
+The durable record's glossary, ADRs, and design docs are the project's domain language. Read them through this skill; use the glossary's vocabulary in what you produce, and respect the ADRs and design docs in the area you touch.
 
 ## Closing a work item
 
@@ -145,7 +151,7 @@ The spec, tickets, map, decision tickets, and promoted design drafts are disposa
 
 ## Degradation
 
-- Outside a Git repo, no Agent Docs files are written anywhere. Everything stays in-session, and the agent says so to the user. The same applies when Git is absent, .git is not writable, or inner-repo creation fails.
+- Outside a Git repo, no Agent Docs files are written anywhere. Everything stays in-session, and the agent says so to the user. The same applies when Git is absent, .git is not writable, or docs worktree creation fails.
 - Git present, directory not a repo: run `git init` in that directory first, then create Agent Docs as above.
 
 ## When a Git operation in Agent Docs fails
@@ -159,4 +165,4 @@ A failed commit usually sits on the maintainer's machine - a signing key or cred
 
 ## Transfer
 
-Nothing pushes automatically, ever. A push, pull, force push, or history rewrite of the inner repo happens only on an explicit maintainer request. Inner `main` moves between machines only by that request. The agent commits to the inner repo on its own; it does not move refs or rewrite inner history without the maintainer's request.
+Nothing pushes automatically, ever. `refs/agent-docs/main` moves between machines only on an explicit maintainer request, pushed or fetched as that refspec by name. The agent commits to the docs worktree on its own.
