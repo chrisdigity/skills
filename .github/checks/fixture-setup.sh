@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Shared fixture setup for the Agent Docs inner-repo checks.
+# Shared fixture setup for the Agent Docs mechanics checks.
 # Source this from a check script; it defines fail, ok, and the fixture paths.
+# The check script performs the creation, hygiene, and recovery flows itself.
 # Observes only Git and filesystem state; never inspects skill prose.
 set -eu
 
@@ -21,14 +22,9 @@ git -C "$outer" add README.md
 git -C "$outer" commit -qm seed
 outer_head="$(git -C "$outer" rev-parse HEAD)"
 
-# Standalone inner repo at the main gitdir, with an inner main fork point.
-common="$(git -C "$outer" rev-parse --path-format=absolute --git-common-dir)"
-agent_docs="$common/agent-docs"
-git init -q -b main "$agent_docs"
-git -C "$agent_docs" config user.name Fixture
-git -C "$agent_docs" config user.email fixture@example.com
-git -C "$agent_docs" commit -q --allow-empty -m "Initialize Agent Docs"
-inner_init_commit="$(git -C "$agent_docs" rev-parse main^{commit})"
+# The storage contract's one checkout and one ref.
+agent_docs="$outer/.agent-docs"
+docs_ref=refs/agent-docs/main
 
 # Shared assertion: the outer repo stays untouched.
 assert_outer_untouched() {
